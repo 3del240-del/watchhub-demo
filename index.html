@@ -939,11 +939,11 @@ renderCart();
   }
   function upd(){
     var r=stack.getBoundingClientRect(), vh=window.innerHeight;
-    var p = forced!==null ? forced : (vh*0.80-r.top)/(vh*0.62);
+    var p = forced!==null ? forced : (vh*0.35-r.top)/(Math.max(200,r.height-vh*0.55));
     p=Math.max(0,Math.min(1,p));
     st.forEach(function(s,i){
       var pp=1-(1-p)*(1-p), ps=p*p, k=1-pp;
-      var off=(stack.clientHeight-W)/2*k;
+      var off=0;
       s.el.style.transform='translate('+(s.tx*k)+'px,'+(s.ty*k+off)+'px) scale('+(s.s0+(1-s.s0)*ps)+')';
       if(s.el.getAttribute('data-mv')) s.el.style.opacity=Math.max(0,Math.min(1,(p-0.10)/0.22));
       if(i===5){
