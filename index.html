@@ -237,6 +237,12 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 [dir=rtl] .lab{left:auto;right:calc(100% + 26px);text-align:right}
 [dir=rtl] .lab:before{right:auto;left:100%}
 .excap{display:none}
+@media (max-width:430px){
+  .brand b,.brand span{white-space:nowrap}
+  .brand b{font-size:12.5px;letter-spacing:.02em}
+  .brand span{font-size:8.5px;letter-spacing:.05em}
+  .brand>div{min-width:0}
+}
 @media (max-width:860px){
   .stack{--exw:clamp(120px,42vw,170px)}
   .lab{display:none}
