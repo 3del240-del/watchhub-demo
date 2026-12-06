@@ -243,6 +243,13 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
   .excap span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
 }
 @media (max-height:760px){.stage{transform:scale(.86);transform-origin:50% 50%}}
+@media (max-width:860px){
+  .stage{height:540px;margin:0 auto}
+  .ex{transform:scale(.70);transform-origin:50% 50%}
+  .excap{bottom:-4px}
+  .excap b{font-size:10.5px}
+  .excap span{font-size:9.5px}
+}
 .thm{background:transparent;border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:15px;line-height:1;transition:.2s;flex:0 0 auto}
 .thm:hover{border-color:var(--gold);color:var(--gold-s)}
 .op{background:var(--bg)}
