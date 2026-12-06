@@ -266,9 +266,9 @@ var P = [
 ];
 
 function bootProducts(){
-  fetch('products.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(list){
+  fetch(SB_URL+'/rest/v1/products?select=*&order=created_at.asc',{cache:'no-store',headers:sbHeaders()}).then(function(r){ return r.ok?r.json():null; }).then(function(list){
     if(!Array.isArray(list)||!list.length) return;
-    P = list.map(norm);
+    P = list.map(function(x){ if(x.desc_text){x.desc=x.desc_text;} return norm(x); });
     renderFilters(); renderGrid();
   }).catch(function(){});
 }
@@ -276,6 +276,13 @@ var CATS = ['الكل','برساج','ديفر','كلاسيك'];
 var cart = [];
 var state = {filter:'الكل'};
 
+var SB_URL='https://bkwvqfkekyqxffzsxkwo.supabase.co';
+var SB_KEY='sb_publishable_0QoWXw1-YpGdTYURX8vCOQ_M1Zp8J6k';
+function sbHeaders(extra){
+  var h={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+  if(extra) for(var k in extra) h[k]=extra[k];
+  return h;
+}
 function money(n){ return new Intl.NumberFormat('ar-EG').format(n); }
 
 function photoArt(p){
@@ -497,25 +504,38 @@ function submitOrder(e){
   var id = orderId(), total = cartTotal();
   var stamp = new Date().toLocaleString('ar-EG', {timeZone:'Africa/Cairo'});
 
-  var f = document.createElement('form');
-  f.method = 'POST';
-  f.action = 'https://formsubmit.co/dfbad134154107fcaf56f413ba7548a4';
-  f.target = 'fsink';
-  f.style.display = 'none';
-  var fields = {
-    'رقم الطلب': id, 'الاسم': name, 'الموبايل': phone, 'المحافظة': gov,
-    'العنوان': addr, 'ملاحظات': note || '-', 'القطع': orderText(),
-    'الإجمالي': total + ' جنيه', 'الوقت': stamp,
-    '_subject': 'طلب جديد · ووتش هَب · ' + total + ' جنيه',
-    '_template': 'table', '_captcha': 'false'
+  var payload = {
+    id: id, name: name, phone: phone, gov: gov, address: addr,
+    notes: note || '-', items: orderText(), total: total
   };
-  Object.keys(fields).forEach(function(k){
-    var i = document.createElement('input');
-    i.type = 'hidden'; i.name = k; i.value = fields[k];
-    f.appendChild(i);
-  });
-  document.body.appendChild(f);
-  f.submit();
+  var btn = document.querySelector('#coForm button[type=submit]');
+  if(btn){ btn.disabled = true; btn.textContent = 'بيتبعت…'; }
+  var fin = function(){ if(btn){ btn.disabled = false; btn.textContent = 'إرسال الطلب'; } };
+  var fail = function(msg){
+    fin();
+    err.textContent = msg;
+    err.style.display = 'block';
+  };
+
+  fetch(SB_URL + '/rest/v1/orders', {method:'POST', headers: sbHeaders({'Prefer':'return=minimal'}), body: JSON.stringify(payload)})
+    .then(function(res){
+      if(!res.ok) throw new Error('status '+res.status);
+      document.getElementById('cartBody').innerHTML =
+        '<div class="done"><div class="tick">✓</div><h3>وصلنا طلبك</h3>' +
+        '<p>الطلب اتسجل عند صاحب المحل، وهيوصله إشعار على طول.</p>' +
+        '<div class="oid">رقم الطلب: ' + id + '</div></div>';
+      document.getElementById('cartFoot').innerHTML =
+        '<div class="total"><span>الإجمالي</span><b>' + money(total) + ' جنيه</b></div>' +
+        '<div class="tiny">احتفظ برقم الطلب لو حصلت أي مشكلة.</div>' +
+        '<button class="btn btn-ghost" style="width:100%" onclick="closeCart()">تمام</button>';
+      cart = [];
+      document.getElementById('cartCount').textContent = '٠';
+      fin();
+    })
+    .catch(function(){
+      fail('مش قادرين نوصل الطلب دلوقتي. اتأكد من النت وجرّب تاني، طلبك لسه في السلة.');
+    });
+  return;
 
   document.getElementById('cartBody').innerHTML =
     '<div class="done"><div class="tick">✓</div><h3>تم إرسال طلبك</h3>' +
