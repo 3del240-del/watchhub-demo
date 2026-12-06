@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
         <div class="bd" data-i="1" data-z="5" data-rect="350,331,223,220"><img src="photos/tour/x-hands.webp?v=13" alt=""></div>
         <div class="bd" data-i="2" data-z="4" data-rect="255,225,365,364"><img src="photos/tour/x-dial.webp?v=13" alt=""></div>
         <div class="bd" data-i="3" data-z="3" data-rect="203,169,520,477"><img src="photos/tour/x-case.webp?v=13" alt=""></div>
-        <div class="bd" data-i="4" data-z="2" data-mv="1" data-rect="197,166,481,482"><div class="mvin"><img class="mvp" src="photos/tour/x-move.webp?v=1" alt=""></div></div>
+        <div class="bd" data-i="4" data-z="2" data-mv="1" data-rect="197,166,481,482"><div class="mvin"><img class="mvp" src="photos/tour/x-move.webp?v=2" alt=""></div></div>
         <div class="bd" data-i="5" data-z="1" data-rect="260,0,358,439" data-rect0="260,0,358,900"><img class="brJ" src="photos/tour/x-brJ.webp?v=13" alt=""><img class="brF" src="photos/tour/x-brF.webp?v=13" alt=""></div>
         <div class="lab" data-i="0"><b data-ar="الزجاج والإطار" data-en="CRYSTAL & BEZEL">الزجاج والإطار</b><span data-ar="القرص المعدني المخدد" data-en="Fluted metal ring">القرص المعدني المخدد</span></div>
         <div class="lab" data-i="1"><b data-ar="العقارب" data-en="HANDS">العقارب</b><span data-ar="ساعات ودقايق وثواني" data-en="Hour, minute, seconds">ساعات ودقايق وثواني</span></div>
@@ -492,7 +492,7 @@ function renderGrid(){
   var list = P.filter(function(p){ return state.filter==='الكل' || p.cat===state.filter; });
   document.getElementById('grid').innerHTML = list.map(function(p){
     return '<button class="card" data-id="'+p.id+'">' +
-      '<div class="art">' + photoArt(p) + (p.tag ? '<span class="badge">'+p.tag+'</span>' : '') + '</div>' +
+      '<div class="art">' + photoArt(p) + '</div>' +
       '<div class="card-body">' +
         '<div class="en">'+p.cat+'</div>' +
         '<h3>'+p.en+'</h3>' +
