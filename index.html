@@ -920,7 +920,7 @@ renderCart();
   function parse(s){var a=s.split(',').map(Number);return {x:a[0],y:a[1],w:a[2],h:a[3]};}
   var st=[];
   function layout(){
-    W=stack.clientWidth; gap=W<=260?28:44; var u=W/900, y=0;
+    W=stack.clientWidth; gap=window.innerWidth<=860?28:44; var u=W/900, y=0;
     st=[];
     bds.forEach(function(el){
       var r=parse(el.getAttribute('data-rect'));
