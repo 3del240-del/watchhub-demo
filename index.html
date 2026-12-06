@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 .tour-in{height:auto!important;min-height:0!important;display:block!important;padding:120px 0 30px}
 .tour{overflow:visible}
 .tour .hint{display:none}
-.stack{position:relative;width:var(--exw);margin:0 auto;--exw:clamp(150px,15vw,200px)}
+.stack{position:relative;width:var(--exw);margin:0 auto;--exw:clamp(170px,17vw,240px)}
 .bd{position:absolute;z-index:1;left:0;width:100%;will-change:transform;transform-origin:50% 50%;transition:none!important}
 .bd img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .bd .brJ{position:absolute;left:0;top:0;height:100%;object-fit:fill}
@@ -943,7 +943,8 @@ renderCart();
     p=Math.max(0,Math.min(1,p));
     st.forEach(function(s,i){
       var pp=1-(1-p)*(1-p), ps=p*p, k=1-pp;
-      s.el.style.transform='translate('+(s.tx*k)+'px,'+(s.ty*k)+'px) scale('+(s.s0+(1-s.s0)*ps)+')';
+      var off=(stack.clientHeight-W)/2*k;
+      s.el.style.transform='translate('+(s.tx*k)+'px,'+(s.ty*k+off)+'px) scale('+(s.s0+(1-s.s0)*ps)+')';
       if(s.el.getAttribute('data-mv')) s.el.style.opacity=Math.max(0,Math.min(1,(p-0.10)/0.22));
       if(i===5){
         var f=s.el.querySelector('.brF'), j=s.el.querySelector('.brJ');
