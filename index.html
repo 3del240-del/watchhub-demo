@@ -265,7 +265,7 @@ var P = [
 function bootProducts(){
   fetch('products.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(list){
     if(!Array.isArray(list)||!list.length) return;
-    P = list.map(function(x){ return x; });
+    P = list.map(norm);
     renderFilters(); renderGrid();
   }).catch(function(){});
 }
@@ -347,9 +347,20 @@ function renderGrid(){
 
 var sel = {id:null, colour:0, size:0, qty:1};
 
+function norm(p){
+  if(!p.cols||!p.cols.length) p.cols=[['#22262A','أسود']];
+  if(!p.sizes||!p.sizes.length) p.sizes=['مقاس واحد'];
+  if(!p.dial) p.dial='#22262A';
+  if(!p.strap) p.strap='steel';
+  if(!p.desc) p.desc='';
+  if(!p.en) p.en=String(p.name||'').toUpperCase();
+  return p;
+}
+
 function openProduct(id){
   var p = P.filter(function(x){ return x.id===id; })[0];
   if(!p) return;
+  p = norm(p);
   sel = {id:id, colour:0, size:0, qty:1};
   document.getElementById('sheetCard').innerHTML =
     '<button class="x" onclick="closeProduct()">×</button>' +
