@@ -189,6 +189,69 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 .pnav{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:12px}
 .pnav a{color:var(--muted);font-size:11.5px;text-decoration:none;border-bottom:1px dotted #33403f;padding-bottom:1px}
 .pnav a:hover{color:var(--gold-s)}
+
+/* ===== monochrome luxury layer ===== */
+:root{--bg:#0A0A0B;--panel:#101011;--panel2:#151517;--ink:#F4F4F3;--muted:#8B8B8E;--gold:#FFFFFF;--gold-s:#FFFFFF;--line:#232326;--steel:#9A9A9C;--shadow:none}
+body{background:var(--bg)}
+.demo-bar{background:#F4F4F3;color:#0A0A0B;font-size:10.5px;letter-spacing:.1em;padding:9px 14px;font-weight:600}
+.demo-bar b{letter-spacing:.16em}
+header{background:rgba(10,10,11,.92)}
+.logo{border-color:#2c2c2f}
+.brand b{font-weight:600;letter-spacing:.02em}
+.brand span{letter-spacing:.34em;font-size:9px}
+.links{letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+.links a:hover{color:#fff}
+.cart-btn{background:transparent;border:1px solid var(--line);border-radius:0;letter-spacing:.14em;font-size:10.5px;text-transform:uppercase;padding:10px 14px}
+.cart-btn b{background:#F4F4F3;color:#0A0A0B;border-radius:0;min-width:18px;height:18px;font-size:10px}
+.lang{display:flex;border:1px solid var(--line);margin-inline-start:auto}
+.lang button{background:transparent;color:var(--muted);border:0;padding:9px 10px;font-size:10px;letter-spacing:.16em;cursor:pointer;font-family:inherit}
+.lang button.on{color:#0A0A0B;background:#F4F4F3}
+.hero{padding:70px 0 26px}
+.eyebrow{color:var(--muted);letter-spacing:.34em;font-size:9.5px;font-weight:600;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.4vw,54px);line-height:1.14;letter-spacing:-.015em;font-weight:600;margin:18px 0 20px}
+.hero h1 em{color:#fff}
+.hero p{font-size:14.5px;line-height:1.85;color:#B9B9BC;max-width:52ch}
+.btn{border-radius:0;padding:14px 26px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;transition:background .5s,color .5s,opacity .5s}
+.btn-primary{background:#F4F4F3;color:#0A0A0B}
+.btn-primary:hover{background:#fff}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.fact{border:1px solid var(--line);border-radius:0;letter-spacing:.14em;font-size:9.5px;text-transform:uppercase;color:var(--muted);padding:7px 11px}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:30px}
+.sec-head h2{font-weight:600;font-size:clamp(19px,2.4vw,26px);letter-spacing:.04em}
+.sec-head p{letter-spacing:.06em}
+.chip{background:transparent;border:0;border-bottom:1px solid transparent;border-radius:0;color:var(--muted);padding:9px 2px;margin-inline-end:22px;letter-spacing:.18em;font-size:10px;text-transform:uppercase}
+.chip.on{color:#fff;border-bottom-color:#fff}
+.grid{gap:0}
+.card{background:transparent;border:0;border-radius:0}
+.card:hover{transform:none;box-shadow:none}
+.card .art{background:#ECECEA}
+.art .ph{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art .ph{transform:scale(1.04)}
+.card-body{padding:18px 0 26px;border-bottom:1px solid var(--line)}
+.card-body .en{color:var(--muted);letter-spacing:.3em;font-size:8.5px;font-weight:600}
+.card-body h3{font-weight:600;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 4px}
+.card-body .meta{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6F6F72}
+.card-body .price{font-size:12px;letter-spacing:.1em}
+.badge{background:#F4F4F3;color:#0A0A0B;border-radius:0;letter-spacing:.16em;font-size:8px;padding:4px 7px}
+.note-strip{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;letter-spacing:.04em}
+footer{border-top:1px solid var(--line);padding-top:36px}
+.pnav a{border-bottom:0;letter-spacing:.14em;text-transform:uppercase;font-size:9.5px}
+.tour{background:#0A0A0B;border-block:1px solid var(--line)}
+.tour h2{letter-spacing:.14em;font-weight:600}
+.tour h2 small{letter-spacing:.04em}
+.lab{background:rgba(10,10,11,.86);border:0;border-radius:0;border-inline-start:1px solid #46464a;padding:5px 12px}
+.lab:before{border-top-color:#6A6A6E;width:26px}
+.lab b{color:#fff;font-weight:600;letter-spacing:.1em;font-size:12px}
+.lab span{font-size:10.5px;letter-spacing:.05em}
+.film{border-radius:0;border:1px solid var(--line)}
+.film .hint2{letter-spacing:.14em;font-size:9.5px;text-transform:uppercase}
+.sheet-card{background:var(--panel);border:1px solid var(--line);border-radius:0}
+.drawer-panel{background:var(--panel);border-inline-start:1px solid var(--line)}
+.pd h2{letter-spacing:.1em;text-transform:uppercase;font-weight:600;font-size:18px}
+.pd .en{letter-spacing:.3em;color:var(--muted)}
+.sw{border-radius:0}
+.sz{border-radius:0;letter-spacing:.1em}
+.total b{letter-spacing:.08em}
 </style>
 </head>
 <body>
@@ -201,6 +264,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
       <div><b>ووتش هَب</b><span>WATCH HUB</span></div>
     </div>
     <nav class="links"><a href="#collection">الكوليكشن</a><a href="#how">طريقة الطلب</a></nav>
+    <div class="lang" id="langSw"><button data-l="ar" class="on">AR</button><button data-l="en">EN</button></div>
     <button class="cart-btn" id="cartBtn">السلة <b id="cartCount">٠</b></button>
   </div>
 </header>
@@ -417,8 +481,8 @@ function renderGrid(){
     return '<button class="card" data-id="'+p.id+'">' +
       '<div class="art">' + photoArt(p) + (p.tag ? '<span class="badge">'+p.tag+'</span>' : '') + '</div>' +
       '<div class="card-body">' +
-        '<div class="en">'+p.en+'</div>' +
-        '<h3>'+p.name+'</h3>' +
+        '<div class="en">'+p.cat+'</div>' +
+        '<h3>'+p.en+'</h3>' +
         '<div class="meta">'+p.cat+'</div>' +
         '<div class="price"><b>'+money(p.price)+' جنيه</b><i>سعر مبدئي</i></div>' +
       '</div></button>';
@@ -450,8 +514,8 @@ function openProduct(id){
     '<div class="pd">' +
       '<div class="art" id="pdArt">'+photoArt(p)+'</div>' +
       '<div class="pd-info">' +
-        '<div class="en">'+p.en+'</div>' +
-        '<h2>'+p.name+'</h2>' +
+        '<div class="en">'+p.cat+'</div>' +
+        '<h2>'+p.en+'</h2>' +
         '<div class="sub">'+p.desc+'</div>' +
         '<div class="pd-price"><b>'+money(p.price)+' جنيه</b><i>سعر مبدئي للعرض</i></div>' +
         '<div class="opt-label">اللون <span id="colName">'+p.cols[0][1]+'</span></div>' +
@@ -641,7 +705,7 @@ renderCart();
   window.addEventListener('scroll',function(){tgt=window.scrollY;},{passive:true});
   function frame(t){
     var dt=Math.min(50,t-last); last=t;
-    ang+=dt*0.012; sy+=(tgt-sy)*0.08;
+    ang+=dt*0.006; sy+=(tgt-sy)*0.08;
     var rad=parseFloat(ring.dataset.rad)||300;
     var rot=ang+sy*0.18;
     ring.style.transform='translateZ('+(-rad)+'px) translateY('+(-sy*0.12)+'px) rotateX('+(-8+Math.min(sy,600)*0.012)+'deg) rotateY('+rot+'deg)';
@@ -689,6 +753,81 @@ renderCart();
   });
   mm.add('(prefers-reduced-motion: reduce)',function(){ showAll(); });
 })();
+
+
+(function(){
+  var D = {"صفحة تجريبية": "DEMO PAGE", "· المتجر والساعات والأسعار كلها خيالية، ومفيش متجر حقيقي هنا. الأسعار مبدئية للعرض فقط.": "· This store, the watches and the prices are all fictional. There is no real shop here. Prices are for display only.", "ووتش هَب": "WATCH HUB", "الكوليكشن": "COLLECTION", "طريقة الطلب": "HOW TO ORDER", "السلة": "CART", "مجموعة الرجالي": "MEN'S COLLECTION", "ساعة تتحط على الإيد،": "A watch on the wrist,", "وتتقري من بعيد": "that reads from across the room", "قطع واحدة واحدة، كل ساعة ليها صورتها واسمها. اختار اللي يعجبك، اكتب بياناتك، والطلب يوصل لصاحب المحل على طول.": "One piece at a time. Every watch has its own photo and its own name. Pick one, leave your details, and the order reaches the owner straight away.", "شوف الساعات": "SEE THE WATCHES", "إزاي تطلب": "HOW IT WORKS", "٧ قطع في العرض": "7 PIECES ON SHOW", "ساعة واحدة لكل كارت": "ONE WATCH PER CARD", "الأسعار مبدئية": "PRICES ARE INDICATIVE", "جوّه الساعة": "INSIDE THE WATCH", "الساعة اللي فوق من المعروض، وبتتفك قدامك وإنت بتسحب": "One of the watches on show. Scroll and it comes apart.", "اسحب لتحت والساعة بتتفك قطعة قطعة": "Scroll and the watch comes apart, piece by piece", "الزجاج": "CRYSTAL", "الطبقة اللي فوق الميناء": "The layer above the dial", "الميناء": "DIAL", "الأرقام والعقارب": "Numerals and hands", "الإطار": "BEZEL", "الإطار الذهبي المخدد": "The fluted bezel", "العلبة": "CASE", "ستيل والتاج على اليمين": "Steel, crown on the right", "السوار": "BRACELET", "ستيل بلونين": "Two-tone steel", "القطع في فيديو": "THE PIECES IN MOTION", "مونتاج من صور القطع نفسها، مش تصوير فيديو": "A montage of the product photos, not filmed footage", "اضغط تشغيل، الفيديو صامت": "Press play. The film is silent.", "الساعات": "WATCHES", "اضغط على أي ساعة تشوف التفاصيل والعدد": "Open any watch for details and quantity", "الكل": "ALL", "برساج": "PRESAGE", "كلاسيك": "CLASSIC", "أسماء القطع مكتوبة زي ما هي على الفيديوهات، واللي مش مكتوب اتوصف بالشكل. الأسعار مبدئية للعرض.": "Names are written as they appear on the videos. Anything unnamed is described by its look. Prices are indicative.", "من غير واتساب، ومن غير مكالمات": "No WhatsApp, no phone calls", "اختار الساعة والعدد.": "Choose the watch and the quantity.", "اكتب الاسم والموبايل والمحافظة والعنوان.": "Enter your name, mobile, governorate and address.", "اضغط إرسال الطلب، وبيتسجّل عند صاحب المحل على طول.": "Press send, and it is recorded for the owner immediately.", "ووتش هَب · صفحة تجريبية لعرض شكل المتجر وطريقة الطلب": "WATCH HUB · A demo page showing the store and how ordering works", "القطع والأسعار خيالية، ومفيش متجر حقيقي على النت.": "The pieces and prices are fictional. There is no real shop online.", "الأكثر طلبًا": "MOST REQUESTED", "سعر مبدئي": "indicative", "سعر مبدئي للعرض": "indicative, for display", "جنيه": "EGP", "مقاس واحد": "One size", "اللون": "Colour", "المقاس": "Size", "العدد": "Quantity", "أضيف للسلة": "ADD TO CART", "تمام": "DONE", "صفحة الساعة لوحدها ←": "Open this watch's own page ←", "الصورة معالَجة من محتوى ووتش هَب على تيك توك، وخلفيتها استوديو.": "The photo is processed from WATCH HUB's TikTok content, on a studio background.", "السلة فاضية. اختار ساعة من الكوليكشن.": "Your cart is empty. Pick a watch from the collection.", "شيلها": "Remove", "الإجمالي": "Total", "الأسعار مبدئية للعرض. الطلب بيتسجّل عند صاحب المحل مباشرة.": "Prices are indicative. The order is recorded for the owner directly.", "الاسم": "Name", "الموبايل": "Mobile", "المحافظة": "Governorate", "العنوان": "Address", "ملاحظات (اختياري)": "Notes (optional)", "اسمك": "Your name", "دمياط": "Damietta", "الشارع والمنطقة": "Street and area", "أي حاجة تحب تضيفها": "Anything you want to add", "إرسال الطلب": "SEND ORDER", "بيتبعت…": "SENDING…", "وصلنا طلبك": "Your order is in", "الطلب اتسجل في حساب المحل، وبيظهر عند صاحب المحل على طول.": "The order is recorded in the shop's account and shows for the owner immediately.", "رقم الطلب:": "Order number:", "احتفظ برقم الطلب لو حصلت أي مشكلة.": "Keep the order number in case anything goes wrong.", "كمّل الاسم والمحافظة والعنوان.": "Fill in name, governorate and address.", "رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01.": "The mobile number must be 11 digits and start with 01.", "مش قادرين نوصل الطلب دلوقتي. اتأكد من النت وجرّب تاني، طلبك لسه في السلة.": "We could not send the order. Check your connection and try again. Your cart is still saved.", "مينا أزرق وسوار ستيل. الاسم مكتوب على الفيديو نفسه: Blue presage.": "Blue dial, steel bracelet. The name is written on the video itself: Blue presage.", "مينا أسود وسوار ستيل. الاسم من الفيديو: black presage.": "Black dial, steel bracelet. The name is from the video: black presage.", "مينا أسود وإطار ستيل، بسوار جلد أسود. الاسم من الفيديو: Black Diamond.": "Black dial, steel bezel, black leather strap. The name is from the video: Black Diamond.", "علبة ذهبية ومينا أسود وسوار جلد أسود. الوصف من شكل الساعة في الفيديو.": "Gold case, black dial, black leather strap. Described from how it looks in the video.", "علبة وسوار ستيل ومينا أسود بعدادات كرونو. الوصف من شكل الساعة في الفيديو.": "Steel case and bracelet, black dial with chrono subdials. Described from how it looks in the video.", "علبة مثمنة ومينا فاتح وسوار جلد بني. الوصف من شكل الساعة في الفيديو.": "Octagonal case, light dial, brown leather strap. Described from how it looks in the video.", "علبة مربعة ستيل ومينا فاتح بأرقام رومانية وسوار مطاط أزرق. الوصف من شكل الساعة في الفيديو.": "Square steel case, light dial with Roman numerals, blue rubber strap. Described from how it looks in the video.", "أزرق": "Blue", "أزرق كحلي": "Navy", "أسود": "Black", "رمادي": "Grey", "بني": "Brown", "بني غامق": "Dark brown", "ذهبي": "Gold", "ستيل": "Steel", "ستيل فاتح": "Light steel", "كحلي": "Navy", "· مقاس واحد": "· One size"};
+  var R = {}; for(var k in D) R[D[k]] = k;
+  var lang = localStorage.getItem('wh_lang') || 'ar';
+  var SKIP = {SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1};
+  function map(txt, dict){
+    var key = txt.trim();
+    if(!key) return null;
+    return dict[key] || null;
+  }
+  function walk(root){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while((n = w.nextNode())){
+      var p = n.parentNode;
+      if(!p || SKIP[p.nodeName]) continue;
+      if(n.__ar === undefined) n.__ar = n.nodeValue;
+      var src = n.__ar, out;
+      if(lang === 'en'){ out = map(src, D); }
+      else { out = src; }
+      if(out !== null){
+        var lead = src.match(/^\s*/)[0], trail = src.match(/\s*$/)[0];
+        n.nodeValue = lead + out + trail;
+      } else if(lang === 'en' && src.trim()){
+        var back = map(src, R);
+        if(back !== null) n.nodeValue = back;
+      } else { n.nodeValue = src; }
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title]') : [];
+    [].forEach.call(els, function(el){
+      ['placeholder','title'].forEach(function(a){
+        var v = el.getAttribute(a); if(!v) return;
+        var store = '__' + a;
+        if(el[store] === undefined) el[store] = v;
+        var base = el[store];
+        var t = lang === 'en' ? (map(base, D) || base) : base;
+        el.setAttribute(a, t);
+      });
+    });
+  }
+  function apply(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('en', lang === 'en');
+    [].forEach.call(document.querySelectorAll('#langSw button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-l') === lang);
+    });
+    walk(document.body);
+    if(typeof money === 'function'){
+      money = (lang === 'en')
+        ? function(n){ return new Intl.NumberFormat('en-US').format(n); }
+        : function(n){ return new Intl.NumberFormat('ar-EG').format(n); };
+    }
+  }
+  window.setLang = function(l){
+    lang = l; localStorage.setItem('wh_lang', l); apply();
+    if(typeof renderGrid === 'function' && typeof P !== 'undefined'){ renderGrid(); }
+    if(typeof renderCart === 'function'){ renderCart(); }
+  };
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#langSw button');
+    if(b) window.setLang(b.getAttribute('data-l'));
+  });
+  var t = null;
+  new MutationObserver(function(){
+    if(t) return;
+    t = setTimeout(function(){ t = null; walk(document.body); }, 60);
+  }).observe(document.body, {childList:true, subtree:true, characterData:true});
+  apply();
+  setTimeout(apply, 400);
+  setTimeout(apply, 1500);
+})();
+
 </script>
 </body>
 </html>
