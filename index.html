@@ -216,34 +216,32 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 @media (prefers-reduced-motion:reduce){.op{transition:none}}
 
 /* == PEX == */
-.tour-in{height:auto!important;min-height:0!important;display:block!important;padding:170px 0 40px}
-.tour{overflow:hidden}
-.lyr,.lab{transition:none!important}
+.tour-in{height:auto!important;min-height:0!important;display:block!important;padding:120px 0 30px}
+.tour{overflow:visible}
 .tour .hint{display:none}
-.stack{position:relative;width:100%;max-width:1000px;margin:0 auto}
-.lyr{position:absolute;left:50%;top:0;width:var(--frame);height:var(--frame);margin:0;will-change:transform;transform:translate(-50%,-50%)}
-.lyr img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;transform:scale(1.2);transform-origin:50% 50%}
-.lyr .l1{transform:translateY(-14%)}
-.lyr .l2{transform:translateY(14%)}
-.lyr .mvsvg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:visible}
-.lab{position:absolute;left:calc(50% + var(--frame)/2 + 26px);top:0;transform:translate(-50%,-50%);
- display:flex;flex-direction:column;gap:3px;opacity:0;white-space:nowrap;padding-inline-start:10px;will-change:transform}
-.lab:before{content:'';position:absolute;top:50%;right:100%;width:var(--lead);border-top:1px solid var(--gold);opacity:.8}
-.lab b{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);font-weight:600}
-.lab span{font-size:10.5px;letter-spacing:.02em;color:var(--muted)}
-[data-theme="light"] .lab{background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(20,16,10,.12)}
+.stack{position:relative;width:var(--exw);margin:0 auto;--exw:clamp(150px,15vw,200px)}
+.bd{position:absolute;z-index:1;left:0;width:100%;will-change:transform;transform-origin:50% 50%;transition:none!important}
+.bd img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.bd .brJ{position:absolute;left:0;top:0;height:100%;object-fit:fill}
+.bd .brF{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.bd .mvin{width:100%;height:100%;display:grid;place-items:center}
+.bd .mvin svg{width:100%;height:auto;display:block}
+.lab{position:absolute;left:calc(100% + 26px);transform:translateY(-50%);opacity:0;white-space:nowrap;padding:4px 8px;will-change:opacity}
+.lab:before{content:'';position:absolute;top:50%;right:100%;width:26px;border-top:1px solid var(--gold);opacity:.75}
+.lab b{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);font-weight:600}
+.lab span{display:block;font-size:10px;letter-spacing:.02em;color:var(--muted);margin-top:2px}
+[data-theme="light"] .lab{background:rgba(255,255,255,.95);border-radius:3px;box-shadow:0 2px 10px rgba(20,16,10,.10)}
 [data-theme="light"] .lab b{color:#1B1713}
 [data-theme="light"] .lab span{color:#6B6259}
-[dir=rtl] .lab{left:auto;right:calc(50% + var(--frame)/2 + 26px);padding-inline-start:0;padding-inline-end:10px;text-align:right}
+[dir=rtl] .lab{left:auto;right:calc(100% + 26px);text-align:right}
 [dir=rtl] .lab:before{right:auto;left:100%}
 .excap{display:none}
 @media (max-width:860px){
-  .stack{--frame:340px !important}
+  .stack{--exw:clamp(120px,42vw,170px)}
   .lab{display:none}
-  .excap{display:block;position:fixed;left:0;right:0;bottom:14px;text-align:center;min-height:44px;z-index:25;pointer-events:none;opacity:0;transition:opacity .3s}
-  .excap b,.excap span{text-shadow:0 1px 6px rgba(0,0,0,.55)}
-  .excap b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:600}
-  .excap span{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+  .excap{display:block;position:fixed;left:0;right:0;bottom:12px;text-align:center;z-index:25;pointer-events:none;opacity:0;transition:opacity .25s}
+  .excap b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .excap span{display:block;font-size:10px;color:var(--muted);margin-top:3px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 }
 </style>
 </head>
@@ -297,16 +295,12 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
   <section class="tour" id="tour" aria-label="مكونات الساعة">
     <div class="tour-in" id="tourIn">
       <h2>جوّه الساعة<small>الساعة اللي فوق من المعروض، وبتتفك قدامك وإنت بتسحب</small></h2>
-      <div class="stack" id="stack" style="--frame:420px;--gap:290px;height:3342px">
-        <div class="lyr" data-i="0" data-y="231"><img src="photos/tour/crystal.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="1" data-y="521"><img src="photos/tour/bezel.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="2" data-y="811"><img src="photos/tour/dial.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="3" data-y="1101"><img src="photos/tour/hand-a.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="4" data-y="1391"><img src="photos/tour/hand-b.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="5" data-y="1681"><img src="photos/tour/hand-c.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="6" data-y="1971"><img src="photos/tour/crown.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="7" data-y="2261"><img src="photos/tour/case.webp?v=3" alt=""></div>
-        <div class="lyr" data-i="8" data-y="2701" data-mv="1"><svg viewBox="0 0 600 300" class="mvsvg" width="386" height="193" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+      <div class="stack" id="stack">
+        <div class="bd" data-i="0" data-z="6" data-rect="197,166,481,482"><img src="photos/tour/x-glass.webp?v=4" alt=""></div>
+        <div class="bd" data-i="1" data-z="5" data-rect="346,328,227,223"><img src="photos/tour/x-hands.webp?v=4" alt=""></div>
+        <div class="bd" data-i="2" data-z="4" data-rect="255,225,365,364"><img src="photos/tour/dial.webp?v=4" alt=""></div>
+        <div class="bd" data-i="3" data-z="3" data-rect="206,171,517,473"><img src="photos/tour/x-case.webp?v=4" alt=""></div>
+        <div class="bd" data-i="4" data-z="2" data-mv="1" data-rect="197,166,481,482"><div class="mvin"><svg viewBox="0 0 600 300" class="mvsvg" width="386" height="193" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <radialGradient id="gplate" cx="42%" cy="28%" r="78%">
  <stop offset="0" stop-color="#6a737a"/><stop offset="45%" stop-color="#39424a"/><stop offset="100%" stop-color="#12171a"/>
 </radialGradient>
@@ -322,20 +316,16 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 <linearGradient id="gbal" x1="0" y1="0" x2="1" y2="1">
  <stop offset="0" stop-color="#e6ebee"/><stop offset="50%" stop-color="#8a939a"/><stop offset="100%" stop-color="#333b41"/>
 </linearGradient>
-</defs><ellipse cx="300" cy="150" rx="250" ry="104" fill="url(#gplate)" stroke="#aeb6bc" stroke-width="2"/><ellipse cx="300" cy="150" rx="236" ry="94" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/><ellipse cx="300" cy="150" rx="250" ry="104" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="6" opacity="0.35"/><path d="M120 96 A 200 84 0 0 1 300 66" stroke="url(#gbridge)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M300 234 A 200 84 0 0 0 470 196" stroke="url(#gbridge)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M196 210 A 130 60 0 0 1 300 196" stroke="url(#gbridge)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M 250.0 140.0 L 239.6 147.7 L 246.7 158.5 L 234.3 162.1 L 237.4 174.7 L 224.5 173.9 L 223.0 186.8 L 211.1 181.6 L 205.4 193.2 L 196.0 184.3 L 186.6 193.2 L 180.9 181.6 L 169.0 186.8 L 167.5 173.9 L 154.6 174.7 L 157.7 162.1 L 145.3 158.5 L 152.4 147.7 L 142.0 140.0 L 152.4 132.3 L 145.3 121.5 L 157.7 117.9 L 154.6 105.3 L 167.5 106.1 L 169.0 93.2 L 180.9 98.4 L 186.6 86.8 L 196.0 95.7 L 205.4 86.8 L 211.1 98.4 L 223.0 93.2 L 224.5 106.1 L 237.4 105.3 L 234.3 117.9 L 246.7 121.5 L 239.6 132.3 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="196.0" cy="140.0" r="24.8" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="196.0" cy="140.0" r="9.2" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="193.3" cy="137.3" r="3.2" fill="#f6d7d2" opacity="0.75"/><path d="M 306.0 178.0 L 298.4 184.9 L 302.2 194.5 L 292.4 197.4 L 291.7 207.7 L 281.5 206.1 L 276.5 215.0 L 268.0 209.2 L 259.5 215.0 L 254.5 206.1 L 244.3 207.7 L 243.6 197.4 L 233.8 194.5 L 237.6 184.9 L 230.0 178.0 L 237.6 171.1 L 233.8 161.5 L 243.6 158.6 L 244.3 148.3 L 254.5 149.9 L 259.5 141.0 L 268.0 146.8 L 276.5 141.0 L 281.5 149.9 L 291.7 148.3 L 292.4 158.6 L 302.2 161.5 L 298.4 171.1 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="268.0" cy="178.0" r="17.5" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="268.0" cy="178.0" r="6.5" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="266.1" cy="176.1" r="2.3" fill="#f6d7d2" opacity="0.75"/><path d="M 330.0 110.0 L 323.8 116.4 L 326.0 125.0 L 317.4 127.4 L 315.0 136.0 L 306.4 133.8 L 300.0 140.0 L 293.6 133.8 L 285.0 136.0 L 282.6 127.4 L 274.0 125.0 L 276.2 116.4 L 270.0 110.0 L 276.2 103.6 L 274.0 95.0 L 282.6 92.6 L 285.0 84.0 L 293.6 86.2 L 300.0 80.0 L 306.4 86.2 L 315.0 84.0 L 317.4 92.6 L 326.0 95.0 L 323.8 103.6 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="300.0" cy="110.0" r="13.8" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="300.0" cy="110.0" r="5.1" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="298.5" cy="108.5" r="1.8" fill="#f6d7d2" opacity="0.75"/><path d="M 180.0 178.0 L 173.8 184.4 L 176.0 193.0 L 167.4 195.4 L 165.0 204.0 L 156.4 201.8 L 150.0 208.0 L 143.6 201.8 L 135.0 204.0 L 132.6 195.4 L 124.0 193.0 L 126.2 184.4 L 120.0 178.0 L 126.2 171.6 L 124.0 163.0 L 132.6 160.6 L 135.0 152.0 L 143.6 154.2 L 150.0 148.0 L 156.4 154.2 L 165.0 152.0 L 167.4 160.6 L 176.0 163.0 L 173.8 171.6 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="150.0" cy="178.0" r="13.8" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="150.0" cy="178.0" r="5.1" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="148.5" cy="176.5" r="1.8" fill="#f6d7d2" opacity="0.75"/><path d="M 362.0 150.0 L 357.2 155.6 L 357.8 162.9 L 350.6 164.6 L 346.8 170.9 L 340.0 168.0 L 333.2 170.9 L 329.4 164.6 L 322.2 162.9 L 322.8 155.6 L 318.0 150.0 L 322.8 144.4 L 322.2 137.1 L 329.4 135.4 L 333.2 129.1 L 340.0 132.0 L 346.8 129.1 L 350.6 135.4 L 357.8 137.1 L 357.2 144.4 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="340.0" cy="150.0" r="10.1" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="340.0" cy="150.0" r="3.7" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="338.9" cy="148.9" r="1.3" fill="#f6d7d2" opacity="0.75"/><circle cx="418" cy="146" r="46" fill="none" stroke="url(#gbal)" stroke-width="7"/><circle cx="418" cy="146" r="38" fill="none" stroke="#c9d1d6" stroke-width="2" opacity="0.85"/><circle cx="418" cy="146" r="30" fill="none" stroke="#8d969c" stroke-width="1.4"/><line x1="418" y1="146" x2="448.0" y2="146.0" stroke="#c9d1d6" stroke-width="3"/><line x1="418" y1="146" x2="418.0" y2="176.0" stroke="#c9d1d6" stroke-width="3"/><line x1="418" y1="146" x2="388.0" y2="146.0" stroke="#c9d1d6" stroke-width="3"/><line x1="418" y1="146" x2="418.0" y2="116.0" stroke="#c9d1d6" stroke-width="3"/><circle cx="418" cy="146" r="7" fill="url(#gdark)" stroke="#e6ebee" stroke-width="1.4"/><path d="M418 100 a46 46 0 0 1 0 92" stroke="#e6ebee" stroke-width="2.4" fill="none" opacity="0.7"/><circle cx="112" cy="118" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="109" y1="115" x2="115" y2="121" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="206" cy="238" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="203" y1="235" x2="209" y2="241" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="392" cy="96" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="389" y1="93" x2="395" y2="99" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="470" cy="178" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="467" y1="175" x2="473" y2="181" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="300" cy="150" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="297" y1="147" x2="303" y2="153" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="248" cy="120" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="245" y1="117" x2="251" y2="123" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="210" cy="128" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><circle cx="282" cy="166" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><circle cx="354" cy="138" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><circle cx="432" cy="134" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><text x="300" y="232" text-anchor="middle" fill="#b8c0c6" font-family="Helvetica,Arial,sans-serif" font-size="13" letter-spacing="4">21 JEWELS</text><text x="300" y="252" text-anchor="middle" fill="#7f888e" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3">AUTOMATIC</text></svg></div>
-        <div class="lyr" data-i="9" data-y="3111"><img src="photos/tour/strap-top.webp?v=3" alt="" class="l1"><img src="photos/tour/strap-bot.webp?v=3" alt="" class="l2"></div>
-        <div class="lab" data-i="0" data-y="231" style="--lead:152px"><b data-ar="الزجاج" data-en="CRYSTAL">الزجاج</b><span data-ar="قرص رقيق فوق الميناء" data-en="A thin disc above the dial">قرص رقيق فوق الميناء</span></div>
-        <div class="lab" data-i="1" data-y="521" style="--lead:124px"><b data-ar="الإطار" data-en="BEZEL">الإطار</b><span data-ar="حلقة معدنية مخددة" data-en="Fluted metal ring">حلقة معدنية مخددة</span></div>
-        <div class="lab" data-i="2" data-y="811" style="--lead:151px"><b data-ar="الميناء" data-en="DIAL">الميناء</b><span data-ar="الأرقام والطبعة" data-en="Indices and printing">الأرقام والطبعة</span></div>
-        <div class="lab" data-i="3" data-y="1101" style="--lead:203px"><b data-ar="عقرب الساعات" data-en="HOUR HAND">عقرب الساعات</b><span data-ar="العقرب القصير" data-en="The short hand">العقرب القصير</span></div>
-        <div class="lab" data-i="4" data-y="1391" style="--lead:217px"><b data-ar="عقرب الدقائق" data-en="MINUTE HAND">عقرب الدقائق</b><span data-ar="العقرب الطويل" data-en="The long hand">العقرب الطويل</span></div>
-        <div class="lab" data-i="5" data-y="1681" style="--lead:214px"><b data-ar="عقرب الثواني" data-en="SECONDS HAND">عقرب الثواني</b><span data-ar="العقرب الرفيع" data-en="The thin hand">العقرب الرفيع</span></div>
-        <div class="lab" data-i="6" data-y="1971" style="--lead:222px"><b data-ar="التاج" data-en="CROWN">التاج</b><span data-ar="لف الضبط" data-en="For setting">لف الضبط</span></div>
-        <div class="lab" data-i="7" data-y="2261" style="--lead:125px"><b data-ar="العلبة" data-en="CASE">العلبة</b><span data-ar="حلقة ستيل مصقولة" data-en="Polished steel ring">حلقة ستيل مصقولة</span></div>
-        <div class="lab" data-i="8" data-y="2701" style="--lead:119px"><b data-ar="الحركة" data-en="MOVEMENT">الحركة</b><span data-ar="تروس وبالنص" data-en="Gears and balance">تروس وبالنص</span></div>
-        <div class="lab" data-i="9" data-y="3111" style="--lead:152px"><b data-ar="السوار" data-en="BRACELET">السوار</b><span data-ar="ستيل بلونين" data-en="Two-tone steel">ستيل بلونين</span></div>
+</defs><ellipse cx="300" cy="150" rx="250" ry="104" fill="url(#gplate)" stroke="#aeb6bc" stroke-width="2"/><ellipse cx="300" cy="150" rx="236" ry="94" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/><ellipse cx="300" cy="150" rx="250" ry="104" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="6" opacity="0.35"/><path d="M120 96 A 200 84 0 0 1 300 66" stroke="url(#gbridge)" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M300 234 A 200 84 0 0 0 470 196" stroke="url(#gbridge)" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M196 210 A 130 60 0 0 1 300 196" stroke="url(#gbridge)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M 250.0 140.0 L 239.6 147.7 L 246.7 158.5 L 234.3 162.1 L 237.4 174.7 L 224.5 173.9 L 223.0 186.8 L 211.1 181.6 L 205.4 193.2 L 196.0 184.3 L 186.6 193.2 L 180.9 181.6 L 169.0 186.8 L 167.5 173.9 L 154.6 174.7 L 157.7 162.1 L 145.3 158.5 L 152.4 147.7 L 142.0 140.0 L 152.4 132.3 L 145.3 121.5 L 157.7 117.9 L 154.6 105.3 L 167.5 106.1 L 169.0 93.2 L 180.9 98.4 L 186.6 86.8 L 196.0 95.7 L 205.4 86.8 L 211.1 98.4 L 223.0 93.2 L 224.5 106.1 L 237.4 105.3 L 234.3 117.9 L 246.7 121.5 L 239.6 132.3 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="196.0" cy="140.0" r="24.8" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="196.0" cy="140.0" r="9.2" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="193.3" cy="137.3" r="3.2" fill="#f6d7d2" opacity="0.75"/><path d="M 306.0 178.0 L 298.4 184.9 L 302.2 194.5 L 292.4 197.4 L 291.7 207.7 L 281.5 206.1 L 276.5 215.0 L 268.0 209.2 L 259.5 215.0 L 254.5 206.1 L 244.3 207.7 L 243.6 197.4 L 233.8 194.5 L 237.6 184.9 L 230.0 178.0 L 237.6 171.1 L 233.8 161.5 L 243.6 158.6 L 244.3 148.3 L 254.5 149.9 L 259.5 141.0 L 268.0 146.8 L 276.5 141.0 L 281.5 149.9 L 291.7 148.3 L 292.4 158.6 L 302.2 161.5 L 298.4 171.1 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="268.0" cy="178.0" r="17.5" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="268.0" cy="178.0" r="6.5" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="266.1" cy="176.1" r="2.3" fill="#f6d7d2" opacity="0.75"/><path d="M 330.0 110.0 L 323.8 116.4 L 326.0 125.0 L 317.4 127.4 L 315.0 136.0 L 306.4 133.8 L 300.0 140.0 L 293.6 133.8 L 285.0 136.0 L 282.6 127.4 L 274.0 125.0 L 276.2 116.4 L 270.0 110.0 L 276.2 103.6 L 274.0 95.0 L 282.6 92.6 L 285.0 84.0 L 293.6 86.2 L 300.0 80.0 L 306.4 86.2 L 315.0 84.0 L 317.4 92.6 L 326.0 95.0 L 323.8 103.6 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="300.0" cy="110.0" r="13.8" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="300.0" cy="110.0" r="5.1" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="298.5" cy="108.5" r="1.8" fill="#f6d7d2" opacity="0.75"/><path d="M 180.0 178.0 L 173.8 184.4 L 176.0 193.0 L 167.4 195.4 L 165.0 204.0 L 156.4 201.8 L 150.0 208.0 L 143.6 201.8 L 135.0 204.0 L 132.6 195.4 L 124.0 193.0 L 126.2 184.4 L 120.0 178.0 L 126.2 171.6 L 124.0 163.0 L 132.6 160.6 L 135.0 152.0 L 143.6 154.2 L 150.0 148.0 L 156.4 154.2 L 165.0 152.0 L 167.4 160.6 L 176.0 163.0 L 173.8 171.6 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="150.0" cy="178.0" r="13.8" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="150.0" cy="178.0" r="5.1" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="148.5" cy="176.5" r="1.8" fill="#f6d7d2" opacity="0.75"/><path d="M 362.0 150.0 L 357.2 155.6 L 357.8 162.9 L 350.6 164.6 L 346.8 170.9 L 340.0 168.0 L 333.2 170.9 L 329.4 164.6 L 322.2 162.9 L 322.8 155.6 L 318.0 150.0 L 322.8 144.4 L 322.2 137.1 L 329.4 135.4 L 333.2 129.1 L 340.0 132.0 L 346.8 129.1 L 350.6 135.4 L 357.8 137.1 L 357.2 144.4 Z" fill="url(#gmet)" stroke="#9aa2a8" stroke-width="1.1"/><circle cx="340.0" cy="150.0" r="10.1" fill="url(#gdark)" stroke="#b9c1c7" stroke-width="1"/><circle cx="340.0" cy="150.0" r="3.7" fill="#c0392b" stroke="#f1b8b0" stroke-width="0.7"/><circle cx="338.9" cy="148.9" r="1.3" fill="#f6d7d2" opacity="0.75"/><circle cx="418" cy="146" r="46" fill="none" stroke="url(#gbal)" stroke-width="7"/><circle cx="418" cy="146" r="38" fill="none" stroke="#c9d1d6" stroke-width="2" opacity="0.85"/><circle cx="418" cy="146" r="30" fill="none" stroke="#8d969c" stroke-width="1.4"/><line x1="418" y1="146" x2="448.0" y2="146.0" stroke="#c9d1d6" stroke-width="3"/><line x1="418" y1="146" x2="418.0" y2="176.0" stroke="#c9d1d6" stroke-width="3"/><line x1="418" y1="146" x2="388.0" y2="146.0" stroke="#c9d1d6" stroke-width="3"/><line x1="418" y1="146" x2="418.0" y2="116.0" stroke="#c9d1d6" stroke-width="3"/><circle cx="418" cy="146" r="7" fill="url(#gdark)" stroke="#e6ebee" stroke-width="1.4"/><path d="M418 100 a46 46 0 0 1 0 92" stroke="#e6ebee" stroke-width="2.4" fill="none" opacity="0.7"/><circle cx="112" cy="118" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="109" y1="115" x2="115" y2="121" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="206" cy="238" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="203" y1="235" x2="209" y2="241" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="392" cy="96" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="389" y1="93" x2="395" y2="99" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="470" cy="178" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="467" y1="175" x2="473" y2="181" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="300" cy="150" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="297" y1="147" x2="303" y2="153" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="248" cy="120" r="6" fill="url(#gdark)" stroke="#c9d1d6" stroke-width="1.2"/><line x1="245" y1="117" x2="251" y2="123" stroke="#dfe5e9" stroke-width="1.4"/><circle cx="210" cy="128" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><circle cx="282" cy="166" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><circle cx="354" cy="138" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><circle cx="432" cy="134" r="4.5" fill="#c0392b" stroke="#f3c1ba" stroke-width="0.8"/><text x="300" y="232" text-anchor="middle" fill="#b8c0c6" font-family="Helvetica,Arial,sans-serif" font-size="13" letter-spacing="4">21 JEWELS</text><text x="300" y="252" text-anchor="middle" fill="#7f888e" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3">AUTOMATIC</text></svg></div></div>
+        <div class="bd" data-i="5" data-z="1" data-rect="260,0,358,439" data-rect0="260,0,358,900"><img class="brJ" src="photos/tour/x-brJ.webp?v=4" alt=""><img class="brF" src="photos/tour/x-brF.webp?v=4" alt=""></div>
+        <div class="lab" data-i="0"><b data-ar="الزجاج والإطار" data-en="CRYSTAL & BEZEL">الزجاج والإطار</b><span data-ar="القرص المعدني المخدد" data-en="Fluted metal ring">القرص المعدني المخدد</span></div>
+        <div class="lab" data-i="1"><b data-ar="العقارب" data-en="HANDS">العقارب</b><span data-ar="ساعات ودقايق وثواني" data-en="Hour, minute, seconds">ساعات ودقايق وثواني</span></div>
+        <div class="lab" data-i="2"><b data-ar="الميناء" data-en="DIAL">الميناء</b><span data-ar="الأرقام والطبعة" data-en="Indices and printing">الأرقام والطبعة</span></div>
+        <div class="lab" data-i="3"><b data-ar="العلبة والتاج" data-en="CASE & CROWN">العلبة والتاج</b><span data-ar="ستيل مصقول" data-en="Polished steel">ستيل مصقول</span></div>
+        <div class="lab" data-i="4"><b data-ar="الحركة" data-en="MOVEMENT">الحركة</b><span data-ar="أوتوماتيك · ٢١ جوهرة" data-en="Automatic · 21 jewels">أوتوماتيك · ٢١ جوهرة</span></div>
+        <div class="lab" data-i="5"><b data-ar="السوار" data-en="BRACELET">السوار</b><span data-ar="ستيل بلونين" data-en="Two-tone steel">ستيل بلونين</span></div>
         <div class="excap" id="excap"><b></b><span></span></div>
-        </div>
+      </div>
         <div class="hint">اسحب لتحت والساعة بتتفك قطعة قطعة</div>
     </div>
   </section>
@@ -923,36 +913,60 @@ renderCart();
 /* == PEXJS == */
 (function(){
   var stack=document.getElementById('stack'); if(!stack) return;
-  var items=[].slice.call(stack.querySelectorAll('.lyr,.lab'));
-  var caps=[].slice.call(stack.querySelectorAll('.lab'));
-  var capB=document.querySelector('#excap b'), capS=document.querySelector('#excap span');
-  var last=-1;
-  function setCap(i){
-    if(!capB||i===last||!caps[i]) return; last=i;
-    var b=caps[i].querySelector('b'), s=caps[i].querySelector('span');
-    ['ar','en'].forEach(function(l){capB.setAttribute('data-'+l,b.getAttribute('data-'+l));capS.setAttribute('data-'+l,s.getAttribute('data-'+l));});
-    var en=document.documentElement.lang==='en';
-    capB.textContent=b.getAttribute(en?'data-en':'data-ar');
-    capS.textContent=s.getAttribute(en?'data-en':'data-ar');
+  var bds=[].slice.call(stack.querySelectorAll('.bd'));
+  var labs=[].slice.call(stack.querySelectorAll('.lab'));
+  var capB=document.querySelector('#excap b'), capS=document.querySelector('#excap span'), cap=document.getElementById('excap');
+  var forced=null, gap=44, W=0;
+  function parse(s){var a=s.split(',').map(Number);return {x:a[0],y:a[1],w:a[2],h:a[3]};}
+  var st=[];
+  function layout(){
+    W=stack.clientWidth; gap=W<=260?28:44; var u=W/900, y=0;
+    st=[];
+    bds.forEach(function(el){
+      var r=parse(el.getAttribute('data-rect'));
+      var r0=parse(el.getAttribute('data-rect0')||el.getAttribute('data-rect'));
+      var h=W*r.h/r.w;
+      el.style.top=y+'px'; el.style.height=h+'px';
+      st.push({el:el,r:r,u:u,W:W,top:y,h:h,
+        s0:(r0.w*u)/W,
+        tx:((r0.x+r0.w/2)*u)-W/2,
+        ty:((r0.y+r0.h/2)*u)-(y+h/2)});
+      y+=h+gap;
+    });
+    stack.style.height=(y-gap)+'px';
+    labs.forEach(function(l,i){ var s=st[i]; if(s) l.style.top=(s.top+s.h/2)+'px'; });
+    upd();
   }
   function upd(){
     var r=stack.getBoundingClientRect(), vh=window.innerHeight;
-    var p=(vh*0.62 - r.top)/(r.height - vh*0.45);
+    var p = forced!==null ? forced : (vh*0.80-r.top)/(vh*0.62);
     p=Math.max(0,Math.min(1,p));
-    items.forEach(function(el){
-      var i=+el.getAttribute('data-i'), y=parseFloat(el.getAttribute('data-y'))*p;
-      el.style.transform='translate(-50%,-50%) translateY('+y+'px)';
-      if(el.getAttribute('data-mv')) el.style.opacity=Math.max(0,Math.min(1,(p-0.12)*3));
-      if(el.classList.contains('lab')) el.style.opacity=Math.max(0,Math.min(1,(p*1.25 - i*0.05)));
+    st.forEach(function(s,i){
+      var k=1-p;
+      s.el.style.transform='translate('+(s.tx*k)+'px,'+(s.ty*k)+'px) scale('+(s.s0+(1-s.s0)*p)+')';
+      if(s.el.getAttribute('data-mv')) s.el.style.opacity=Math.max(0,Math.min(1,(p-0.10)/0.22));
+      if(i===5){
+        var f=s.el.querySelector('.brF'), j=s.el.querySelector('.brJ');
+        if(f) f.style.opacity=Math.max(0,Math.min(1,(0.20-p)/0.18));
+        if(j) j.style.opacity=Math.max(0,Math.min(1,(p-0.16)/0.16));
+      }
     });
-    setCap(Math.min(caps.length-1,Math.floor(p*caps.length)));
-    var cap=document.getElementById('excap');
-    if(cap && getComputedStyle(cap).position==='fixed') cap.style.opacity=(p>0.02&&p<0.995)?1:0;
+    labs.forEach(function(l,i){ l.style.opacity=Math.max(0,Math.min(1,(p-0.62)/0.30)); });
+    var near=0; st.forEach(function(s,i){ if(Math.abs(s.top+s.h/2-(window.scrollY+r.top+vh*0.5))<1e9) near=i; });
+    var idx=Math.min(labs.length-1,Math.max(0,Math.floor(p*labs.length-0.15)));
+    if(capB&&labs[idx]){var b=labs[idx].querySelector('b'),sp=labs[idx].querySelector('span');
+      capB.textContent=b.getAttribute(document.documentElement.lang==='en'?'data-en':'data-ar');
+      capS.textContent=sp.getAttribute(document.documentElement.lang==='en'?'data-en':'data-ar');}
+    if(cap) cap.style.opacity=(p>0.02&&p<0.995)?1:0;
   }
+  window.__ex={set:function(v){forced=v;upd();},free:function(){forced=null;upd();},
+    measure:function(){return {p:forced, vh:window.innerHeight, sectionH:stack.getBoundingClientRect().height,
+      gap:gap, W:W, boxes:st.map(function(s,i){var b=s.el.getBoundingClientRect();
+        return {i:i,top:+b.top.toFixed(1),bottom:+b.bottom.toFixed(1),left:+b.left.toFixed(1),right:+b.right.toFixed(1),h:+b.height.toFixed(1)};})};}};
   window.addEventListener('scroll',upd,{passive:true});
-  window.addEventListener('resize',upd);
+  window.addEventListener('resize',layout);
   document.addEventListener('wh:lang',upd);
-  upd();
+  layout();
 })();
 </script>
 </body>
