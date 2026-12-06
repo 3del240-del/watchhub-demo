@@ -23,7 +23,8 @@ button{font-family:inherit}
 header{position:sticky;top:0;z-index:30;background:rgba(14,17,19,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:'El Messiri',serif;font-size:15px}
+.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);display:block}
+.flogo{width:64px;height:64px;margin:0 auto 10px}
 .brand b{display:block;font-size:16.5px;line-height:1.15;letter-spacing:.02em}
 .brand span{display:block;font-size:10px;letter-spacing:.3em;color:var(--muted)}
 .links{display:none;gap:26px;font-size:13.5px}
@@ -67,8 +68,8 @@ section{padding:34px 0}
 .art{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 80% at 50% 20%, #222A2E 0%, #141A1D 70%)}
 .art svg{width:100%;height:100%}
 .art{position:relative;overflow:hidden}
-.card .art{aspect-ratio:4/5}
-.art .ph{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transform:scale(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card .art{aspect-ratio:1/1;background:#111}
+.art .ph{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art .ph{transform:scale(1.06)}
 #hero3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 #hero3d i{position:absolute;display:block;border-radius:50%;filter:blur(28px);opacity:.5;mix-blend-mode:screen;will-change:transform}
@@ -152,12 +153,19 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
   .hero h1{font-size:50px}
   .links{display:flex}
   .pd{grid-template-columns:1fr 1fr;align-items:stretch}
-  .pd .art{min-height:0;aspect-ratio:4/5;max-height:74vh}
+  .pd .art{min-height:0;aspect-ratio:1/1;max-height:74vh;background:#111}
   .pd .art img{width:100%;height:100%;object-fit:cover}
   .sheet{align-items:center}
   .sheet-card{border-radius:20px;max-height:88vh}
 }
 @media(min-width:1040px){.grid{grid-template-columns:repeat(4,1fr)}}
+
+.hero-art:after{display:none}
+.c3d{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 42%;z-index:2;display:grid;place-items:center;overflow:hidden}
+.c3d-ring{position:relative;width:34%;aspect-ratio:1/1;transform-style:preserve-3d;will-change:transform}
+.c3d-ring .it{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:2px solid rgba(201,162,39,.55);background:#111;box-shadow:0 14px 34px rgba(0,0,0,.55);backface-visibility:hidden}
+.c3d-ring .it img{width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){.c3d-ring{transform:none!important}}
 </style>
 </head>
 <body>
@@ -166,7 +174,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 <header>
   <div class="nav">
     <div class="brand">
-      <div class="logo">W</div>
+      <img class="logo" src="photos/wh-logo.png" alt="WATCH HUB">
       <div><b>ووتش هَب</b><span>WATCH HUB</span></div>
     </div>
     <nav class="links"><a href="#collection">الكوليكشن</a><a href="#how">طريقة الطلب</a></nav>
@@ -186,14 +194,12 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
           <button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">إزاي تطلب</button>
         </div>
         <div class="facts">
-          <span class="fact">٦ قطع في العرض</span>
+          <span class="fact">٧ قطع في العرض</span>
           <span class="fact">ساعة واحدة لكل كارت</span>
           <span class="fact">الأسعار مبدئية</span>
         </div>
       </div>
-      <div class="hero-art"><div id="hero3d" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="h3"></i><span class="ring"></span></div><img class="hero-ph" src="photos/n21.jpg" alt="ساعة من ووتش هَب">
-        <div class="mono"><b>WATCH HUB</b><small>ووتش هَب · دمياط</small></div>
-        <div class="hero-tag"><b>القطع الأكثر طلبًا</b>ساعة بسوار ستيل · مينا سودا</div>
+      <div class="hero-art"><div id="hero3d" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="h3"></i><span class="ring"></span></div><div class="c3d" id="c3d" aria-label="ساعات ووتش هَب"><div class="c3d-ring" id="c3dRing"></div></div>
       </div>
     </div>
   </section>
@@ -220,6 +226,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 </main>
 
 <footer>
+  <img class="logo flogo" src="photos/wh-logo.png" alt="WATCH HUB">
   <div>ووتش هَب · صفحة تجريبية لعرض شكل المتجر وطريقة الطلب</div>
   <div>القطع والأسعار خيالية، ومفيش متجر حقيقي على النت.</div>
 </footer>
@@ -239,29 +246,33 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 <script>
 var P = [
   {id:'presage-blue', en:'BLUE PRESAGE', name:'برساج أزرق', cat:'برساج', price:3900, tag:'الأكثر طلبًا',
-   photo:'photos/n13.jpg',
+   photo:'photos/wh-presage-blue.jpg',
    cols:[['#2C4A6E','أزرق'],['#1B2A3A','كحلي']], sizes:['مقاس واحد'], dial:'#2C4A6E', strap:'steel',
    desc:'مينا أزرق وسوار ستيل. الاسم مكتوب على الفيديو نفسه: Blue presage.'},
   {id:'presage-black', en:'BLACK PRESAGE', name:'برساج أسود', cat:'برساج', price:3900, tag:'',
-   photo:'photos/t23.jpg',
+   photo:'photos/wh-presage-black.jpg',
    cols:[['#22262A','أسود'],['#3A3F44','رمادي']], sizes:['مقاس واحد'], dial:'#22262A', strap:'steel',
-   desc:'نفس العائلة بمينا أسود. الاسم من الفيديو: black presage.'},
-  {id:'diver-leather', en:'DIVER · LEATHER', name:'ديفر بسوار جلد', cat:'ديفر', price:2400, tag:'',
-   photo:'photos/n17.jpg',
+   desc:'مينا أسود وسوار ستيل. الاسم من الفيديو: black presage.'},
+  {id:'diver-leather', en:'BLACK DIAMOND', name:'بلاك دايموند', cat:'كلاسيك', price:2400, tag:'',
+   photo:'photos/wh-diver-leather.jpg',
    cols:[['#1E2226','أسود'],['#4A3428','بني']], sizes:['مقاس واحد'], dial:'#1E2226', strap:'leather',
-   desc:'مينا أسود وإطار ديفر، بسوار جلد. الوصف من شكل الساعة في الفيديو.'},
+   desc:'مينا أسود وإطار ستيل، بسوار جلد أسود. الاسم من الفيديو: Black Diamond.'},
   {id:'gold-tone', en:'GOLD TONE', name:'ساعة ذهبي', cat:'كلاسيك', price:2750, tag:'',
-   photo:'photos/n02.jpg',
-   cols:[['#C9A227','ذهبي'],['#E4C766','ذهبي فاتح']], sizes:['مقاس واحد'], dial:'#E7D9A8', strap:'gold',
-   desc:'ساعة بلون ذهبي بالكامل. الوصف من شكل الساعة في الفيديو.'},
+   photo:'photos/wh-gold-tone.jpg',
+   cols:[['#C9A227','ذهبي']], sizes:['مقاس واحد'], dial:'#E7D9A8', strap:'gold',
+   desc:'علبة ذهبية ومينا أسود وسوار جلد أسود. الوصف من شكل الساعة في الفيديو.'},
   {id:'steel-bracelet', en:'STEEL BRACELET', name:'ساعة بسوار ستيل', cat:'كلاسيك', price:2200, tag:'',
-   photo:'photos/n12.jpg',
+   photo:'photos/wh-steel-bracelet.jpg',
    cols:[['#8E9AA0','ستيل'],['#C7CED2','ستيل فاتح']], sizes:['مقاس واحد'], dial:'#DFE4E6', strap:'steel',
-   desc:'سوار ستيل بوصلة، مينا فاتح. الوصف من شكل الساعة في الفيديو.'},
+   desc:'علبة وسوار ستيل ومينا أسود بعدادات كرونو. الوصف من شكل الساعة في الفيديو.'},
   {id:'classic-brown', en:'CLASSIC', name:'كلاسيك بسوار جلد بني', cat:'كلاسيك', price:1950, tag:'',
-   photo:'photos/n24.jpg',
+   photo:'photos/wh-classic-brown.jpg',
    cols:[['#4A3428','بني'],['#2A1E18','بني غامق']], sizes:['مقاس واحد'], dial:'#F0EADC', strap:'leather',
-   desc:'مينا فاتح وسوار جلد بني، مقاس كلاسيك. الوصف من شكل الساعة في الفيديو.'}
+   desc:'علبة مثمنة ومينا فاتح وسوار جلد بني. الوصف من شكل الساعة في الفيديو.'},
+  {id:'black-leather', en:'SQUARE · BLUE STRAP', name:'ساعة سكوير بسوار أزرق', cat:'كلاسيك', price:2650, tag:'',
+   photo:'photos/wh-black-leather.jpg',
+   cols:[['#1B2A4A','أزرق كحلي']], sizes:['مقاس واحد'], dial:'#F0EADC', strap:'leather',
+   desc:'علبة مربعة ستيل ومينا فاتح بأرقام رومانية وسوار مطاط أزرق. الوصف من شكل الساعة في الفيديو.'}
 ];
 
 function bootProducts(){
@@ -548,6 +559,33 @@ renderFilters();
 renderGrid();
 bootProducts();
 renderCart();
+
+(function(){
+  var ring=document.getElementById('c3dRing'), box=document.getElementById('c3d');
+  if(!ring) return;
+  var items=P.filter(function(p){return p.photo;});
+  var n=items.length, step=360/n;
+  ring.innerHTML=items.map(function(p,i){return '<div class="it" data-i="'+i+'"><img src="'+p.photo+'" alt="'+p.name+'" decoding="async"></div>';}).join('');
+  var nodes=ring.children, ang=0, last=performance.now(), sy=0, tgt=0;
+  var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function layout(){
+    var w=ring.getBoundingClientRect().width||150, rad=(w/2)/Math.tan(Math.PI/n)*1.12;
+    for(var i=0;i<n;i++) nodes[i].style.transform='rotateY('+(i*step)+'deg) translateZ('+rad+'px)';
+    ring.dataset.rad=rad;
+  }
+  layout(); window.addEventListener('resize',layout);
+  window.addEventListener('scroll',function(){tgt=window.scrollY;},{passive:true});
+  function frame(t){
+    var dt=Math.min(50,t-last); last=t;
+    ang+=dt*0.012; sy+=(tgt-sy)*0.08;
+    var rad=parseFloat(ring.dataset.rad)||300;
+    var rot=ang+sy*0.18;
+    ring.style.transform='translateZ('+(-rad)+'px) translateY('+(-sy*0.12)+'px) rotateX('+(-8+Math.min(sy,600)*0.012)+'deg) rotateY('+rot+'deg)';
+    if(!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if(still){ window.addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true}); }
+})();
 </script>
 </body>
 </html>
