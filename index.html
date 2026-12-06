@@ -252,9 +252,48 @@ footer{border-top:1px solid var(--line);padding-top:36px}
 .sw{border-radius:0}
 .sz{border-radius:0;letter-spacing:.1em}
 .total b{letter-spacing:.08em}
+
+.stage{width:min(82vw,42vh,400px);perspective:1500px;margin-top:12vh}
+.rig img,.rig svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;will-change:transform}
+.rig .cbx{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0}
+.cb{position:absolute;left:50%;top:50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle at 38% 30%,#8f9498,#4a4f53 45%,#2a2e31 70%,#171a1c 100%);
+ box-shadow:inset 0 0 0 3px #5c6165,inset 0 0 40px rgba(0,0,0,.65);display:grid;place-items:center;
+ font-family:'Tajawal',sans-serif;font-size:8px;letter-spacing:.28em;color:#c9ced2;text-transform:uppercase;text-align:center;line-height:1.9}
+.cb:after{content:'';position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.mv{position:absolute;inset:0}
+.mv .gear{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.mv .g2{animation-duration:9s;animation-direction:reverse}
+.mv .g3{animation-duration:6.5s}
+.mv .g4{animation-duration:4.6s;animation-direction:reverse}
+.mv .bal{transform-box:fill-box;transform-origin:center;animation:osc 3.2s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes osc{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+.lab{font-size:11px}
+.lab b{font-size:11.5px}
+.lab span{font-size:10px}
+.op{position:fixed;inset:0;z-index:200;background:#0A0A0B;display:grid;place-items:center;transition:opacity .9s ease,visibility .9s}
+.op.gone{opacity:0;visibility:hidden}
+.op-in{text-align:center;padding:24px}
+.op img{width:64px;height:64px;border-radius:50%;border:1px solid #2c2c2f;margin:0 auto 26px;display:block;opacity:.9}
+.op h1{font-family:'El Messiri',serif;font-size:clamp(22px,4vw,34px);letter-spacing:.42em;font-weight:600;margin:0 0 10px;text-transform:uppercase}
+.op p{margin:0;color:#8B8B8E;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+.op .ln{width:44px;height:1px;background:#3a3a3d;margin:26px auto 0;transform-origin:center;animation:grow 1.6s ease forwards}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.op .skip{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.3em;color:#5f5f63;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.op{transition:none}}
 </style>
 </head>
 <body>
+<div class="op" id="op">
+  <div class="op-in">
+    <img src="photos/wh-logo.png" alt="WATCH HUB">
+    <h1>WATCH HUB</h1>
+    <p data-ar="مجموعة الرجالي · ٧ قطع" data-en="MEN'S COLLECTION · 7 PIECES">مجموعة الرجالي · ٧ قطع</p>
+    <div class="ln"></div>
+  </div>
+  <div class="skip" data-ar="اضغط للدخول" data-en="TAP TO ENTER">اضغط للدخول</div>
+</div>
 <div class="demo-bar"><b>صفحة تجريبية</b> · المتجر والساعات والأسعار كلها خيالية، ومفيش متجر حقيقي هنا. الأسعار مبدئية للعرض فقط.</div>
 
 <header>
@@ -295,18 +334,29 @@ footer{border-top:1px solid var(--line);padding-top:36px}
     <div class="tour-in" id="tourIn">
       <h2>جوّه الساعة<small>الساعة اللي فوق من المعروض، وبتتفك قدامك وإنت بتسحب</small></h2>
       <div class="stage"><div class="rig" id="rig">
-        <img id="lyr-strap-top" src="photos/tour/strap-top.webp?v=2" alt="" loading="lazy" decoding="async">
-        <img id="lyr-strap-bot" src="photos/tour/strap-bot.webp?v=2" alt="" loading="lazy" decoding="async">
-        <img id="lyr-case" src="photos/tour/case.webp?v=2" alt="" loading="lazy" decoding="async">
-        <img id="lyr-bezel" src="photos/tour/bezel.webp?v=2" alt="" loading="lazy" decoding="async">
-        <img id="lyr-dial" src="photos/tour/dial.webp?v=2" alt="" loading="lazy" decoding="async">
-        <img id="lyr-glass" src="photos/tour/glass.webp?v=2" alt="" loading="lazy" decoding="async">
+        <img id="lyr-strap-top" src="photos/tour/strap-top.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-strap-bot" src="photos/tour/strap-bot.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-case" src="photos/tour/case.webp?v=3" alt="" loading="lazy" decoding="async">
+        <div class="cbx" id="lyr-back"><div class="cb"><span data-ar="ووتش هَب · ستيل" data-en="WATCH HUB · STEEL">ووتش هَب · ستيل</span></div></div>
+        <div class="mv" id="lyr-move"></div>
+        <img id="lyr-dial" src="photos/tour/dial.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-hand-a" src="photos/tour/hand-a.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-hand-b" src="photos/tour/hand-b.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-hand-c" src="photos/tour/hand-c.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-crown" src="photos/tour/crown.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-bezel" src="photos/tour/bezel.webp?v=3" alt="" loading="lazy" decoding="async">
+        <img id="lyr-crystal" src="photos/tour/crystal.webp?v=3" alt="" loading="lazy" decoding="async">
       </div>
-      <div class="lab r" id="lb-glass" style="top:5%"><div><b>الزجاج</b><span>الطبقة اللي فوق الميناء</span></div></div>
-      <div class="lab l" id="lb-dial" style="top:23%"><div><b>الميناء</b><span>الأرقام والعقارب</span></div></div>
-      <div class="lab r" id="lb-bezel" style="top:41%"><div><b>الإطار</b><span>الإطار الذهبي المخدد</span></div></div>
-      <div class="lab l" id="lb-case" style="top:59%"><div><b>العلبة</b><span>ستيل والتاج على اليمين</span></div></div>
-      <div class="lab r" id="lb-strap" style="top:77%"><div><b>السوار</b><span>ستيل بلونين</span></div></div>
+      <div class="lab r" id="lb-crystal" style="top:4%"><div><b data-ar="الزجاج" data-en="CRYSTAL">الزجاج</b><span data-ar="الطبقة اللي فوق الميناء" data-en="Above the dial">الطبقة اللي فوق الميناء</span></div></div>
+      <div class="lab l" id="lb-bezel" style="top:16%"><div><b data-ar="الإطار" data-en="BEZEL">الإطار</b><span data-ar="إطار ذهبي مخدد" data-en="Fluted gold bezel">إطار ذهبي مخدد</span></div></div>
+      <div class="lab r" id="lb-dial" style="top:28%"><div><b data-ar="الميناء" data-en="DIAL">الميناء</b><span data-ar="الأرقام والطبعة" data-en="Indices and printing">الأرقام والطبعة</span></div></div>
+      <div class="lab l" id="lb-hands" style="top:40%"><div><b data-ar="العقارب" data-en="HANDS">العقارب</b><span data-ar="الساعة والدقيقة" data-en="Hour and minute">الساعة والدقيقة</span></div></div>
+      <div class="lab r" id="lb-sec" style="top:52%"><div><b data-ar="عقرب الثواني" data-en="SECONDS">عقرب الثواني</b><span data-ar="العقرب الرفيع" data-en="The thin hand">العقرب الرفيع</span></div></div>
+      <div class="lab l" id="lb-crown" style="top:63%"><div><b data-ar="التاج" data-en="CROWN">التاج</b><span data-ar="لف الضبط" data-en="For setting">لف الضبط</span></div></div>
+      <div class="lab r" id="lb-case" style="top:74%"><div><b data-ar="العلبة" data-en="CASE">العلبة</b><span data-ar="ستيل مصقول" data-en="Polished steel">ستيل مصقول</span></div></div>
+      <div class="lab l" id="lb-back" style="top:85%"><div><b data-ar="الظهر" data-en="CASEBACK">الظهر</b><span data-ar="بيتفتح على الحركة" data-en="Opens on the movement">بيتفتح على الحركة</span></div></div>
+      <div class="lab r" id="lb-move" style="top:96%"><div><b data-ar="الحركة" data-en="MOVEMENT">الحركة</b><span data-ar="تروس وبالنص" data-en="Gears and balance">تروس وبالنص</span></div></div>
+      <div class="lab l" id="lb-strap" style="top:107%"><div><b data-ar="السوار" data-en="BRACELET">السوار</b><span data-ar="ستيل بلونين" data-en="Two-tone steel">ستيل بلونين</span></div></div>
       </div>
       <div class="hint">اسحب لتحت والساعة بتتفك قطعة قطعة</div>
     </div>
@@ -803,6 +853,9 @@ renderCart();
       b.classList.toggle('on', b.getAttribute('data-l') === lang);
     });
     walk(document.body);
+    [].forEach.call(document.querySelectorAll('[data-en]'), function(el){
+      el.textContent = (lang === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+    });
     if(typeof money === 'function'){
       money = (lang === 'en')
         ? function(n){ return new Intl.NumberFormat('en-US').format(n); }
@@ -826,6 +879,112 @@ renderCart();
   apply();
   setTimeout(apply, 400);
   setTimeout(apply, 1500);
+})();
+
+
+/* ---- watch movement ---- */
+(function(){
+  var host = document.getElementById('lyr-move');
+  if(!host) return;
+  function gearPath(cx, cy, r, teeth, tooth){
+    var pts = [], n = teeth * 2;
+    for(var i = 0; i < n; i++){
+      var a = (i / n) * Math.PI * 2;
+      var rr = (i % 2 === 0) ? r : r - tooth;
+      pts.push([cx + Math.sin(a) * rr, cy - Math.cos(a) * rr]);
+    }
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for(var j = 1; j < pts.length; j++) d += 'L' + pts[j][0].toFixed(1) + ' ' + pts[j][1].toFixed(1);
+    return d + 'Z';
+  }
+  var G = [
+    {x: 160, y: 150, r: 62, t: 40, c: 'gear g1'},
+    {x: 262, y: 196, r: 44, t: 32, c: 'gear g2'},
+    {x: 214, y: 268, r: 30, t: 24, c: 'gear g3'},
+    {x: 288, y: 292, r: 22, t: 20, c: 'gear g4'}
+  ];
+  var svg = '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">';
+  svg += '<defs><radialGradient id="mp" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#2b2f32"/><stop offset="1" stop-color="#15181a"/></radialGradient>'
+       + '<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa0a4"/><stop offset=".5" stop-color="#5c6266"/><stop offset="1" stop-color="#3a3f42"/></linearGradient></defs>';
+  svg += '<circle cx="200" cy="200" r="176" fill="url(#mp)" stroke="#3a3f42" stroke-width="2"/>';
+  svg += '<circle cx="200" cy="200" r="160" fill="none" stroke="#2a2e31" stroke-width="1"/>';
+  G.forEach(function(g){
+    svg += '<g class="' + g.c + '">';
+    svg += '<path d="' + gearPath(g.x, g.y, g.r, g.t, 5) + '" fill="url(#gs)" stroke="#23272a" stroke-width="1"/>';
+    svg += '<circle cx="' + g.x + '" cy="' + g.y + '" r="' + (g.r * 0.34) + '" fill="#202427" stroke="#6d7377" stroke-width="1.5"/>';
+    svg += '<circle cx="' + g.x + '" cy="' + g.y + '" r="' + (g.r * 0.1) + '" fill="#c9ced2"/>';
+    svg += '</g>';
+  });
+  // balance wheel
+  svg += '<g class="bal"><circle cx="200" cy="200" r="58" fill="none" stroke="#8b9195" stroke-width="6"/>'
+       + '<circle cx="200" cy="200" r="58" fill="none" stroke="#4a5054" stroke-width="1"/>'
+       + '<line x1="200" y1="142" x2="200" y2="258" stroke="#6b7175" stroke-width="4"/>'
+       + '<line x1="142" y1="200" x2="258" y2="200" stroke="#6b7175" stroke-width="4"/>'
+       + '<circle cx="200" cy="200" r="9" fill="#c9ced2" stroke="#5a6064" stroke-width="2"/></g>';
+  // bridges
+  svg += '<path d="M60 250 Q140 330 250 330" fill="none" stroke="#3f4548" stroke-width="14" stroke-linecap="round" opacity=".9"/>';
+  svg += '<path d="M330 150 Q300 90 220 78" fill="none" stroke="#3f4548" stroke-width="12" stroke-linecap="round" opacity=".9"/>';
+  // jewels
+  [[118,220],[262,196],[214,268],[288,292]].forEach(function(p){
+    svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7" fill="#e6e9ea" stroke="#7c8286" stroke-width="1.5"/>';
+  });
+  svg += '<text x="200" y="372" text-anchor="middle" fill="#6a7074" font-family="Tajawal,sans-serif" font-size="11" letter-spacing="4">21 JEWELS</text>';
+  svg += '</svg>';
+  host.innerHTML = svg;
+})();
+
+/* ---- opening screen ---- */
+(function(){
+  var op = document.getElementById('op');
+  if(!op) return;
+  var done = false;
+  function close(){
+    if(done) return; done = true;
+    op.classList.add('gone');
+    try{ sessionStorage.setItem('wh_intro','1'); }catch(e){}
+  }
+  try{ if(sessionStorage.getItem('wh_intro') === '1'){ op.remove(); return; } }catch(e){}
+  op.addEventListener('click', close);
+  window.addEventListener('wheel', close, {passive:true, once:true});
+  window.addEventListener('touchmove', close, {passive:true, once:true});
+  window.addEventListener('keydown', close, {once:true});
+  setTimeout(close, 2400);
+})();
+
+/* ---- explode timeline ---- */
+(function(){
+  var stage = document.querySelector('.stage');
+  if(!stage) return;
+  function showAll(){ [].forEach.call(document.querySelectorAll('.lab'), function(l){ l.style.opacity = 1; }); }
+  if(!window.gsap || !window.ScrollTrigger){ showAll(); return; }
+  gsap.registerPlugin(ScrollTrigger);
+  var mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', function(){
+    var u = function(){ return stage.offsetWidth || 380; };
+    var tl = gsap.timeline({defaults:{ease:'none'}, scrollTrigger:{trigger:'#tourIn', start:'top top', end:'+=330%', scrub:0.7, pin:true, anticipatePin:1}});
+    gsap.set('#rig', {rotateX:0, rotateY:0});
+    tl.to('#rig', {rotateX:22, rotateY:-11, duration:2}, 0)
+      .to('#lyr-back', {rotateX:-118, y:'-16%', z:function(){return -u()*0.05;}, duration:2}, 0.4)
+      .to('#lyr-move', {y:'-2%', z:function(){return u()*0.06;}, scale:1.02, duration:2.2}, 1.0)
+      .to('#lyr-crystal', {y:'-15%', z:function(){return u()*0.46;}, duration:2}, 2.0)
+      .to('#lyr-bezel', {y:'-10.5%', z:function(){return u()*0.34;}, duration:2}, 2.5)
+      .to('#lyr-hand-a', {y:'-7%', z:function(){return u()*0.26;}, duration:1.6}, 3.2)
+      .to('#lyr-hand-b', {y:'-5%', z:function(){return u()*0.22;}, duration:1.6}, 3.5)
+      .to('#lyr-hand-c', {y:'-3%', z:function(){return u()*0.18;}, duration:1.6}, 3.8)
+      .to('#lyr-dial', {y:'-1%', z:function(){return u()*0.12;}, duration:1.8}, 4.1)
+      .to('#lyr-crown', {x:'14%', z:function(){return u()*0.16;}, duration:1.4}, 4.6)
+      .to('#lyr-case', {y:'3%', z:function(){return -u()*0.02;}, duration:1.6}, 4.9)
+      .to('#lyr-strap-top', {y:'-15%', z:function(){return -u()*0.2;}, duration:1.6}, 5.4)
+      .to('#lyr-strap-bot', {y:'15%', z:function(){return -u()*0.2;}, duration:1.6}, 5.4)
+      .to('#lb-crystal', {opacity:1, duration:.4}, 2.2).to('#lb-bezel', {opacity:1, duration:.4}, 2.7)
+      .to('#lb-hands', {opacity:1, duration:.4}, 3.3).to('#lb-sec', {opacity:1, duration:.4}, 3.7)
+      .to('#lb-dial', {opacity:1, duration:.4}, 4.2).to('#lb-crown', {opacity:1, duration:.4}, 4.7)
+      .to('#lb-case', {opacity:1, duration:.4}, 5.0).to('#lb-back', {opacity:1, duration:.4}, 1.4)
+      .to('#lb-move', {opacity:1, duration:.4}, 1.8).to('#lb-strap', {opacity:1, duration:.4}, 5.6)
+      .to('#rig', {rotateX:14, rotateY:9, duration:1.8}, 6.4);
+    return function(){ gsap.set('#rig', {clearProps:'all'}); };
+  });
+  mm.add('(prefers-reduced-motion: reduce)', function(){ showAll(); });
 })();
 
 </script>
