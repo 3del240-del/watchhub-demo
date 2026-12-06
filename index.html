@@ -180,9 +180,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 .lab b{font-family:'El Messiri',serif;color:var(--gold-s);font-size:15px}
 .lab span{color:var(--muted);font-size:11.5px;display:block}
 .lab.r{left:calc(50% + min(36vw,230px));z-index:6}.lab.l{right:calc(50% + min(36vw,230px));flex-direction:row-reverse}.lab.l:before{}
+.film{position:relative;max-width:520px;margin:0 auto;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:#0b0e10;border:1px solid var(--line)}
+.film video{display:block;width:100%;height:100%;object-fit:cover;background:#0b0e10}
+.film .hint2{text-align:center;font-size:11.5px;color:var(--muted);margin-top:10px}
 .tour .hint{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted)}
 @media (max-width:640px){.lab{font-size:11px}.lab:before{width:14px}.lab b{font-size:13px}.lab span{display:none}.lab.r{left:calc(50% + 25vw)}.lab.l{right:calc(50% + 25vw)}}
 @media (prefers-reduced-motion:reduce){.tour-in{height:auto;padding:90px 0 70px}}
+.pnav{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:12px}
+.pnav a{color:var(--muted);font-size:11.5px;text-decoration:none;border-bottom:1px dotted #33403f;padding-bottom:1px}
+.pnav a:hover{color:var(--gold-s)}
 </style>
 </head>
 <body>
@@ -242,6 +248,14 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
     </div>
   </section>
 
+  <section id="film" aria-label="فيديو القطع">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>القطع في فيديو</h2><p>مونتاج من صور القطع نفسها، مش تصوير فيديو</p></div></div>
+      <div class="film"><video id="reel" src="photos/reel.mp4" poster="photos/reel-poster.jpg" playsinline muted loop controls preload="metadata"></video></div>
+      <div class="hint2">اضغط تشغيل، الفيديو صامت</div>
+    </div>
+  </section>
+
   <section id="collection">
     <div class="wrap">
       <div class="sec-head"><div><h2>الساعات</h2><p>اضغط على أي ساعة تشوف التفاصيل والعدد</p></div></div>
@@ -267,6 +281,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
   <img class="logo flogo" src="photos/wh-logo.png" alt="WATCH HUB">
   <div>ووتش هَب · صفحة تجريبية لعرض شكل المتجر وطريقة الطلب</div>
   <div>القطع والأسعار خيالية، ومفيش متجر حقيقي على النت.</div>
+  <nav class="pnav" aria-label="صفحات الساعات">
+    <a href="p/presage-blue.html">برساج أزرق</a>
+    <a href="p/presage-black.html">برساج أسود</a>
+    <a href="p/diver-leather.html">بلاك دايموند</a>
+    <a href="p/gold-tone.html">ساعة ذهبي</a>
+    <a href="p/steel-bracelet.html">ساعة بسوار ستيل</a>
+    <a href="p/classic-brown.html">كلاسيك بسوار جلد بني</a>
+    <a href="p/black-leather.html">ساعة سكوير بسوار أزرق</a>
+  </nav>
 </footer>
 
 <div class="sheet" id="sheet"><div class="sheet-card" id="sheetCard"></div></div>
@@ -442,7 +465,8 @@ function openProduct(id){
         '<div class="qty"><span class="opt-label" style="margin:0">العدد</span>' +
           '<button id="minus">−</button><b id="qtyVal">١</b><button id="plus">+</button></div>' +
         '<div class="pd-actions"><button class="btn btn-primary" id="addBtn">أضيف للسلة</button></div>' +
-        '<div class="note-strip">الصورة من محتوى ووتش هَب على تيك توك.</div>' +
+        '<div class="note-strip">الصورة معالَجة من محتوى ووتش هَب على تيك توك، وخلفيتها استوديو.</div>' +
+        '<div class="note-strip" style="background:transparent;border:0;padding:0"><a href="p/'+p.id+'.html" style="color:var(--gold-s);font-size:12.5px">صفحة الساعة لوحدها ←</a></div>' +
       '</div>' +
     '</div>';
 
@@ -625,6 +649,16 @@ renderCart();
   }
   requestAnimationFrame(frame);
   if(still){ window.addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true}); }
+})();
+
+(function(){
+  var v=document.getElementById('reel');
+  if(v){
+    v.addEventListener('click',function(){ if(v.paused){ v.play(); } else { v.pause(); } });
+    if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } }); },{threshold:.45}).observe(v);
+    }
+  }
 })();
 
 (function(){
