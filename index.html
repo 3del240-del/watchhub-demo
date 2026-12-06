@@ -46,7 +46,9 @@ header{position:sticky;top:0;z-index:30;background:rgba(14,17,19,.9);backdrop-fi
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .fact{font-size:11.5px;color:#B9C0C4;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .hero-art{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 70% 10%, #232C30 0%, #101416 60%);aspect-ratio:4/3;display:grid;place-items:center;box-shadow:var(--shadow)}
-.hero-art .mono{text-align:center}
+.hero-art .mono{text-align:center;position:relative;z-index:2}
+.hero-art .hero-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.92) contrast(1.06)}
+.hero-art:after{content:'';position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 40%,rgba(10,13,15,.15),rgba(10,13,15,.86));z-index:1}
 .hero-art .mono b{display:block;font-family:'El Messiri',serif;font-size:38px;color:var(--gold-s);letter-spacing:.02em}
 .hero-art .mono small{display:block;font-size:9.5px;letter-spacing:.42em;color:var(--muted);margin-top:8px}
 .hero-tag{position:absolute;inset-inline-start:14px;bottom:14px;background:rgba(22,27,30,.92);border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:11.5px;line-height:1.65;color:#C9CFD2}
@@ -64,6 +66,22 @@ section{padding:34px 0}
 .card:hover{transform:translateY(-3px);border-color:#3A4448;box-shadow:var(--shadow)}
 .art{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 80% at 50% 20%, #222A2E 0%, #141A1D 70%)}
 .art svg{width:100%;height:100%}
+.art{position:relative;overflow:hidden}
+.card .art{aspect-ratio:4/5}
+.art .ph{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;transform:scale(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art .ph{transform:scale(1.06)}
+#hero3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#hero3d i{position:absolute;display:block;border-radius:50%;filter:blur(28px);opacity:.5;mix-blend-mode:screen;will-change:transform}
+#hero3d .h1{width:46vmin;height:46vmin;left:-6vmin;top:-8vmin;background:radial-gradient(circle at 40% 40%,rgba(201,162,39,.55),rgba(201,162,39,0) 70%);animation:drift1 26s ease-in-out infinite alternate}
+#hero3d .h2{width:38vmin;height:38vmin;right:-4vmin;top:6vmin;background:radial-gradient(circle at 60% 50%,rgba(120,160,200,.35),rgba(120,160,200,0) 70%);animation:drift2 34s ease-in-out infinite alternate}
+#hero3d .h3{width:60vmin;height:60vmin;left:20%;bottom:-26vmin;background:radial-gradient(circle at 50% 50%,rgba(201,162,39,.28),rgba(201,162,39,0) 72%);animation:drift3 42s ease-in-out infinite alternate}
+#hero3d .ring{position:absolute;right:6vmin;top:14vmin;width:34vmin;height:34vmin;border-radius:50%;border:1px solid rgba(201,162,39,.22);box-shadow:inset 0 0 40px rgba(201,162,39,.12);transform:rotateX(64deg) rotateZ(0deg);animation:spin 60s linear infinite;filter:none;mix-blend-mode:normal;opacity:.9}
+@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(4vmin,3vmin,0) scale(1.08)}}
+@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-5vmin,4vmin,0) scale(.96)}}
+@keyframes drift3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3vmin,-4vmin,0) scale(1.1)}}
+@keyframes spin{from{transform:rotateX(64deg) rotateZ(0)}to{transform:rotateX(64deg) rotateZ(360deg)}}
+@media (prefers-reduced-motion:reduce){#hero3d i{animation:none!important}}
+@media (max-width:640px){#hero3d i{filter:blur(22px);opacity:.42}#hero3d .ring{display:none}}
 .badge{position:absolute;top:10px;inset-inline-end:10px;background:var(--gold);color:#14181A;border-radius:999px;font-size:10px;padding:4px 10px;font-weight:800}
 .card-body{padding:12px 13px 14px}
 .card-body .en{font-size:9.5px;letter-spacing:.18em;color:var(--gold);font-weight:800}
@@ -170,7 +188,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
           <span class="fact">الأسعار مبدئية</span>
         </div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art"><div id="hero3d" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="h3"></i><span class="ring"></span></div><img class="hero-ph" src="photos/n21.jpg" alt="ساعة من ووتش هَب">
         <div class="mono"><b>WATCH HUB</b><small>ووتش هَب · دمياط</small></div>
         <div class="hero-tag"><b>القطع الأكثر طلبًا</b>ساعة بسوار ستيل · مينا سودا</div>
       </div>
@@ -219,30 +237,50 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 <script>
 var P = [
   {id:'presage-blue', en:'BLUE PRESAGE', name:'برساج أزرق', cat:'برساج', price:3900, tag:'الأكثر طلبًا',
+   photo:'photos/n13.jpg',
    cols:[['#2C4A6E','أزرق'],['#1B2A3A','كحلي']], sizes:['مقاس واحد'], dial:'#2C4A6E', strap:'steel',
    desc:'مينا أزرق وسوار ستيل. الاسم مكتوب على الفيديو نفسه: Blue presage.'},
   {id:'presage-black', en:'BLACK PRESAGE', name:'برساج أسود', cat:'برساج', price:3900, tag:'',
+   photo:'photos/t23.jpg',
    cols:[['#22262A','أسود'],['#3A3F44','رمادي']], sizes:['مقاس واحد'], dial:'#22262A', strap:'steel',
    desc:'نفس العائلة بمينا أسود. الاسم من الفيديو: black presage.'},
   {id:'diver-leather', en:'DIVER · LEATHER', name:'ديفر بسوار جلد', cat:'ديفر', price:2400, tag:'',
+   photo:'photos/n17.jpg',
    cols:[['#1E2226','أسود'],['#4A3428','بني']], sizes:['مقاس واحد'], dial:'#1E2226', strap:'leather',
    desc:'مينا أسود وإطار ديفر، بسوار جلد. الوصف من شكل الساعة في الفيديو.'},
   {id:'gold-tone', en:'GOLD TONE', name:'ساعة ذهبي', cat:'كلاسيك', price:2750, tag:'',
+   photo:'photos/n02.jpg',
    cols:[['#C9A227','ذهبي'],['#E4C766','ذهبي فاتح']], sizes:['مقاس واحد'], dial:'#E7D9A8', strap:'gold',
    desc:'ساعة بلون ذهبي بالكامل. الوصف من شكل الساعة في الفيديو.'},
   {id:'steel-bracelet', en:'STEEL BRACELET', name:'ساعة بسوار ستيل', cat:'كلاسيك', price:2200, tag:'',
+   photo:'photos/n12.jpg',
    cols:[['#8E9AA0','ستيل'],['#C7CED2','ستيل فاتح']], sizes:['مقاس واحد'], dial:'#DFE4E6', strap:'steel',
    desc:'سوار ستيل بوصلة، مينا فاتح. الوصف من شكل الساعة في الفيديو.'},
   {id:'classic-brown', en:'CLASSIC', name:'كلاسيك بسوار جلد بني', cat:'كلاسيك', price:1950, tag:'',
+   photo:'photos/n24.jpg',
    cols:[['#4A3428','بني'],['#2A1E18','بني غامق']], sizes:['مقاس واحد'], dial:'#F0EADC', strap:'leather',
    desc:'مينا فاتح وسوار جلد بني، مقاس كلاسيك. الوصف من شكل الساعة في الفيديو.'}
 ];
 
+function bootProducts(){
+  fetch('products.json',{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(list){
+    if(!Array.isArray(list)||!list.length) return;
+    P = list.map(function(x){ return x; });
+    renderFilters(); renderGrid();
+  }).catch(function(){});
+}
 var CATS = ['الكل','برساج','ديفر','كلاسيك'];
 var cart = [];
 var state = {filter:'الكل'};
 
 function money(n){ return new Intl.NumberFormat('ar-EG').format(n); }
+
+function photoArt(p){
+  if(p.photo){
+    return '<img class="ph" src="'+p.photo+'" alt="'+p.name+'" loading="lazy" decoding="async">';
+  }
+  return watchArt(p, p.dial, p.id);
+}
 
 function watchArt(p, dial, id){
   var strap = p.strap;
@@ -294,7 +332,7 @@ function renderGrid(){
   var list = P.filter(function(p){ return state.filter==='الكل' || p.cat===state.filter; });
   document.getElementById('grid').innerHTML = list.map(function(p){
     return '<button class="card" data-id="'+p.id+'">' +
-      '<div class="art">' + watchArt(p, p.dial, p.id) + (p.tag ? '<span class="badge">'+p.tag+'</span>' : '') + '</div>' +
+      '<div class="art">' + photoArt(p) + (p.tag ? '<span class="badge">'+p.tag+'</span>' : '') + '</div>' +
       '<div class="card-body">' +
         '<div class="en">'+p.en+'</div>' +
         '<h3>'+p.name+'</h3>' +
@@ -316,7 +354,7 @@ function openProduct(id){
   document.getElementById('sheetCard').innerHTML =
     '<button class="x" onclick="closeProduct()">×</button>' +
     '<div class="pd">' +
-      '<div class="art" id="pdArt">'+watchArt(p, p.cols[0][0], 'pd')+'</div>' +
+      '<div class="art" id="pdArt">'+photoArt(p)+'</div>' +
       '<div class="pd-info">' +
         '<div class="en">'+p.en+'</div>' +
         '<h2>'+p.name+'</h2>' +
@@ -333,7 +371,7 @@ function openProduct(id){
         '<div class="qty"><span class="opt-label" style="margin:0">العدد</span>' +
           '<button id="minus">−</button><b id="qtyVal">١</b><button id="plus">+</button></div>' +
         '<div class="pd-actions"><button class="btn btn-primary" id="addBtn">أضيف للسلة</button></div>' +
-        '<div class="note-strip">الصورة رسم توضيحي للساعة، مش صورة المنتج الحقيقي.</div>' +
+        '<div class="note-strip">الصورة من محتوى ووتش هَب على تيك توك.</div>' +
       '</div>' +
     '</div>';
 
@@ -485,6 +523,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closePro
 
 renderFilters();
 renderGrid();
+bootProducts();
 renderCart();
 </script>
 </body>
