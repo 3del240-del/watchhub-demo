@@ -235,7 +235,6 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
   </div>
 </div>
 
-<iframe name="fsink" id="fsink" style="display:none"></iframe>
 
 <script>
 var P = [
@@ -522,7 +521,7 @@ function submitOrder(e){
       if(!res.ok) throw new Error('status '+res.status);
       document.getElementById('cartBody').innerHTML =
         '<div class="done"><div class="tick">✓</div><h3>وصلنا طلبك</h3>' +
-        '<p>الطلب اتسجل عند صاحب المحل، وهيوصله إشعار على طول.</p>' +
+        '<p>الطلب اتسجل في حساب المحل، وبيظهر عند صاحب المحل على طول.</p>' +
         '<div class="oid">رقم الطلب: ' + id + '</div></div>';
       document.getElementById('cartFoot').innerHTML =
         '<div class="total"><span>الإجمالي</span><b>' + money(total) + ' جنيه</b></div>' +
@@ -537,16 +536,6 @@ function submitOrder(e){
     });
   return;
 
-  document.getElementById('cartBody').innerHTML =
-    '<div class="done"><div class="tick">✓</div><h3>تم إرسال طلبك</h3>' +
-    '<p>الطلب اتسجّل عند صاحب المحل، وهيوصله إشعار على طول.</p>' +
-    '<div class="oid">رقم الطلب: ' + id + '</div></div>';
-  document.getElementById('cartFoot').innerHTML =
-    '<div class="total"><span>الإجمالي</span><b>' + money(total) + ' جنيه</b></div>' +
-    '<div class="tiny">احتفظ برقم الطلب لو حصلت أي مشكلة.</div>' +
-    '<button class="btn btn-ghost" style="width:100%" onclick="closeCart()">تمام</button>';
-  cart = [];
-  document.getElementById('cartCount').textContent = '٠';
 }
 
 function openCart(){ document.getElementById('drawer').classList.add('open'); }
