@@ -951,6 +951,8 @@ renderCart();
         if(j) j.style.opacity=Math.max(0,Math.min(1,(p-0.16)/0.16));
       }
     });
+    var hd=document.querySelector('.tour-in h2');
+    if(hd) hd.style.opacity=Math.max(0,Math.min(1,1-p*4));
     var rest=stack.querySelector('.rest');
     if(rest) rest.style.opacity=Math.max(0,Math.min(1,(0.14-p)/0.12));
     labs.forEach(function(l,i){ l.style.opacity=Math.max(0,Math.min(1,(p-0.62)/0.30)); });
