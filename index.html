@@ -938,14 +938,15 @@ renderCart();
   gsap.registerPlugin(ScrollTrigger);
   var mm=gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)',function(){
-    var step=0.86;
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#tourIn',start:'top top',end:'+=340%',scrub:.6,pin:true,anticipatePin:1}});
+    var step=0.06, dur=1.5;
+    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#tourIn',start:'top top',end:'+=300%',scrub:.6,pin:true,anticipatePin:1}});
     parts.forEach(function(p,i){
-      tl.fromTo(p,{y:0},{y:parseFloat(p.getAttribute('data-y')),duration:step,ease:'power2.out'},i*step);
-      if(rows[i]) tl.fromTo(rows[i],{opacity:0},{opacity:1,duration:step*0.5},i*step+step*0.5);
-      tl.call(function(){setCap(i);},null,i*step+step*0.6);
+      tl.fromTo(p,{y:0},{y:parseFloat(p.getAttribute('data-y')),duration:dur,ease:'power2.inOut'},i*step);
+      if(rows[i]) tl.fromTo(rows[i],{opacity:0},{opacity:1,duration:0.5},i*step+dur*0.55);
+      tl.call(function(){setCap(i);},null,i*step+dur*0.55);
     });
-    tl.to({},{duration:0.6});
+    tl.to({},{duration:0.4});
+
   });
   mm.add('(prefers-reduced-motion: reduce)',showAll);
 })();
