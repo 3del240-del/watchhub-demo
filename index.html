@@ -68,7 +68,7 @@ section{padding:34px 0}
 .art{position:relative;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 80% at 50% 20%, #222A2E 0%, #141A1D 70%)}
 .art svg{width:100%;height:100%}
 .art{position:relative;overflow:hidden}
-.card .art{aspect-ratio:1/1;background:#111}
+.card .art{aspect-ratio:1/1;background:#eceeef}
 .art .ph{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art .ph{transform:scale(1.06)}
 #hero3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
@@ -171,23 +171,10 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 .tour-in{height:100vh;height:100svh;display:grid;place-items:center;position:relative}
 .tour h2{position:absolute;top:calc(74px + 2vh);left:0;right:0;text-align:center;font-family:'El Messiri',serif;font-size:clamp(20px,3.4vw,32px);padding:0 16px}
 .tour h2 small{display:block;font-family:Tajawal,sans-serif;font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:400}
-.stage{position:relative;width:min(78vw,52vh,440px);aspect-ratio:1/1;perspective:1200px;margin-top:12vh}
-.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-28deg)}
-.ly{position:absolute;inset:0;transform-style:preserve-3d}
-.ly>*{position:absolute}
-.strap{left:36%;width:28%;background:linear-gradient(90deg,#2a1d16,#4a3428 50%,#2a1d16);border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.05)}
-.strap.t{top:-32%;height:46%}.strap.b{bottom:-32%;height:46%}
-.strap i{position:absolute;left:46%;top:8%;bottom:8%;width:0;border-left:2px dashed rgba(201,162,39,.5)}
-.case{inset:6%;border-radius:50%;background:conic-gradient(from 30deg,#8a6d17,#e4c766,#8a6d17,#d8b24a,#8a6d17);box-shadow:0 20px 40px rgba(0,0,0,.6)}
-.case:after{content:'';position:absolute;inset:9%;border-radius:50%;background:#0f1214}
-.crown{right:-5%;top:44%;width:11%;height:12%;border-radius:4px;background:linear-gradient(180deg,#e4c766,#8a6d17)}
-.move{inset:17%;border-radius:50%;background:radial-gradient(circle,#2b3236 0 12%,transparent 13%),repeating-conic-gradient(#3a4348 0 7deg,#1b2124 7deg 15deg);border:3px solid #596268}
-.move:after{content:'';position:absolute;inset:30%;border-radius:50%;border:3px solid #c9a227;box-shadow:0 0 0 8px #1b2124,0 0 0 11px #596268}
-.dial{inset:15%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#232a2f,#0c0f11 80%);box-shadow:inset 0 0 0 3px #c9a227}
-.dial:before{content:'';position:absolute;inset:7%;border-radius:50%;background:repeating-conic-gradient(from -2deg,#e4c766 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 80%,#000 81%);mask:radial-gradient(circle,transparent 80%,#000 81%)}
-.dial b{position:absolute;left:50%;top:50%;width:3px;background:#f2efea;border-radius:3px;transform-origin:50% 100%}
-.dial b.h{height:24%;transform:translate(-50%,-100%) rotate(-60deg)}.dial b.m{height:34%;transform:translate(-50%,-100%) rotate(70deg);background:#e4c766}
-.glass{inset:12%;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 45%,rgba(255,255,255,.12));border:2px solid rgba(255,255,255,.28)}
+.stage{position:relative;width:min(80vw,44vh,420px);aspect-ratio:1/1;perspective:1400px;perspective-origin:50% 46%;margin-top:13vh}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.rig img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;will-change:transform;-webkit-user-select:none;user-select:none}
+#lyr-glass{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
 .lab{position:absolute;display:flex;padding:3px 8px;border-radius:8px;background:rgba(9,12,14,.78);align-items:center;gap:10px;font-size:13px;color:var(--ink);opacity:0;white-space:nowrap;pointer-events:none}
 .lab:before{content:'';width:34px;border-top:1.5px solid var(--gold)}
 .lab b{font-family:'El Messiri',serif;color:var(--gold-s);font-size:15px}
@@ -236,21 +223,22 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 
   <section class="tour" id="tour" aria-label="مكونات الساعة">
     <div class="tour-in" id="tourIn">
-      <h2>جوّه الساعة<small>رسم توضيحي للمكونات، مش صورة ساعة بعينها. اسحب لتحت</small></h2>
+      <h2>جوّه الساعة<small>الساعة اللي فوق من المعروض، وبتتفك قدامك وإنت بتسحب</small></h2>
       <div class="stage"><div class="rig" id="rig">
-        <div class="ly" id="ly-strap"><div class="strap t"><i></i></div><div class="strap b"><i></i></div></div>
-        <div class="ly" id="ly-case"><div class="case"></div><div class="crown"></div></div>
-        <div class="ly" id="ly-move"><div class="move"></div></div>
-        <div class="ly" id="ly-dial"><div class="dial"><b class="h"></b><b class="m"></b></div></div>
-        <div class="ly" id="ly-glass"><div class="glass"></div></div>
+        <img id="lyr-strap-top" src="photos/tour/strap-top.webp" alt="" loading="lazy" decoding="async">
+        <img id="lyr-strap-bot" src="photos/tour/strap-bot.webp" alt="" loading="lazy" decoding="async">
+        <img id="lyr-case" src="photos/tour/case.webp" alt="" loading="lazy" decoding="async">
+        <img id="lyr-bezel" src="photos/tour/bezel.webp" alt="" loading="lazy" decoding="async">
+        <img id="lyr-dial" src="photos/tour/dial.webp" alt="" loading="lazy" decoding="async">
+        <img id="lyr-glass" src="photos/tour/glass.webp" alt="" loading="lazy" decoding="async">
       </div>
-      <div class="lab r" id="lb-glass" style="top:6%"><div><b>الزجاج</b><span>بيحمي الميناء</span></div></div>
-      <div class="lab l" id="lb-dial" style="top:26%"><div><b>الميناء</b><span>الأرقام والعقارب</span></div></div>
-      <div class="lab r" id="lb-move" style="top:46%"><div><b>الحركة</b><span>قلب الساعة</span></div></div>
-      <div class="lab l" id="lb-case" style="top:64%"><div><b>العلبة</b><span>الإطار والتاج</span></div></div>
-      <div class="lab r" id="lb-strap" style="top:84%"><div><b>السوار</b><span>جلد أو ستيل</span></div></div>
+      <div class="lab r" id="lb-glass" style="top:5%"><div><b>الزجاج</b><span>الطبقة اللي فوق الميناء</span></div></div>
+      <div class="lab l" id="lb-dial" style="top:23%"><div><b>الميناء</b><span>الأرقام والعقارب</span></div></div>
+      <div class="lab r" id="lb-bezel" style="top:41%"><div><b>الإطار</b><span>الإطار الذهبي المخدد</span></div></div>
+      <div class="lab l" id="lb-case" style="top:59%"><div><b>العلبة</b><span>ستيل والتاج على اليمين</span></div></div>
+      <div class="lab r" id="lb-strap" style="top:77%"><div><b>السوار</b><span>ستيل بلونين</span></div></div>
       </div>
-      <div class="hint">بينفصل قطعة قطعة وإنت بتسحب</div>
+      <div class="hint">اسحب لتحت والساعة بتتفك قطعة قطعة</div>
     </div>
   </section>
 
@@ -298,31 +286,31 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 <script>
 var P = [
   {id:'presage-blue', en:'BLUE PRESAGE', name:'برساج أزرق', cat:'برساج', price:3900, tag:'الأكثر طلبًا',
-   photo:'photos/wh-presage-blue.jpg',
+   photo:'photos/wh-presage-blue.jpg?v=2',
    cols:[['#2C4A6E','أزرق'],['#1B2A3A','كحلي']], sizes:['مقاس واحد'], dial:'#2C4A6E', strap:'steel',
    desc:'مينا أزرق وسوار ستيل. الاسم مكتوب على الفيديو نفسه: Blue presage.'},
   {id:'presage-black', en:'BLACK PRESAGE', name:'برساج أسود', cat:'برساج', price:3900, tag:'',
-   photo:'photos/wh-presage-black.jpg',
+   photo:'photos/wh-presage-black.jpg?v=2',
    cols:[['#22262A','أسود'],['#3A3F44','رمادي']], sizes:['مقاس واحد'], dial:'#22262A', strap:'steel',
    desc:'مينا أسود وسوار ستيل. الاسم من الفيديو: black presage.'},
   {id:'diver-leather', en:'BLACK DIAMOND', name:'بلاك دايموند', cat:'كلاسيك', price:2400, tag:'',
-   photo:'photos/wh-diver-leather.jpg',
+   photo:'photos/wh-diver-leather.jpg?v=2',
    cols:[['#1E2226','أسود'],['#4A3428','بني']], sizes:['مقاس واحد'], dial:'#1E2226', strap:'leather',
    desc:'مينا أسود وإطار ستيل، بسوار جلد أسود. الاسم من الفيديو: Black Diamond.'},
   {id:'gold-tone', en:'GOLD TONE', name:'ساعة ذهبي', cat:'كلاسيك', price:2750, tag:'',
-   photo:'photos/wh-gold-tone.jpg',
+   photo:'photos/wh-gold-tone.jpg?v=2',
    cols:[['#C9A227','ذهبي']], sizes:['مقاس واحد'], dial:'#E7D9A8', strap:'gold',
    desc:'علبة ذهبية ومينا أسود وسوار جلد أسود. الوصف من شكل الساعة في الفيديو.'},
   {id:'steel-bracelet', en:'STEEL BRACELET', name:'ساعة بسوار ستيل', cat:'كلاسيك', price:2200, tag:'',
-   photo:'photos/wh-steel-bracelet.jpg',
+   photo:'photos/wh-steel-bracelet.jpg?v=2',
    cols:[['#8E9AA0','ستيل'],['#C7CED2','ستيل فاتح']], sizes:['مقاس واحد'], dial:'#DFE4E6', strap:'steel',
    desc:'علبة وسوار ستيل ومينا أسود بعدادات كرونو. الوصف من شكل الساعة في الفيديو.'},
   {id:'classic-brown', en:'CLASSIC', name:'كلاسيك بسوار جلد بني', cat:'كلاسيك', price:1950, tag:'',
-   photo:'photos/wh-classic-brown.jpg',
+   photo:'photos/wh-classic-brown.jpg?v=2',
    cols:[['#4A3428','بني'],['#2A1E18','بني غامق']], sizes:['مقاس واحد'], dial:'#F0EADC', strap:'leather',
    desc:'علبة مثمنة ومينا فاتح وسوار جلد بني. الوصف من شكل الساعة في الفيديو.'},
   {id:'black-leather', en:'SQUARE · BLUE STRAP', name:'ساعة سكوير بسوار أزرق', cat:'كلاسيك', price:2650, tag:'',
-   photo:'photos/wh-black-leather.jpg',
+   photo:'photos/wh-black-leather.jpg?v=2',
    cols:[['#1B2A4A','أزرق كحلي']], sizes:['مقاس واحد'], dial:'#F0EADC', strap:'leather',
    desc:'علبة مربعة ستيل ومينا فاتح بأرقام رومانية وسوار مطاط أزرق. الوصف من شكل الساعة في الفيديو.'}
 ];
@@ -640,28 +628,32 @@ renderCart();
 })();
 
 (function(){
-  if(!window.gsap||!window.ScrollTrigger) return;
+  var stage=document.querySelector('.stage');
+  if(!stage) return;
+  function showAll(){ document.querySelectorAll('.lab').forEach(function(l){l.style.opacity=1;}); }
+  if(!window.gsap||!window.ScrollTrigger){ showAll(); return; }
   gsap.registerPlugin(ScrollTrigger);
   var mm=gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)',function(){
-    var u=function(){return document.querySelector('.stage').offsetWidth;};
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#tourIn',start:'top top',end:'+=260%',scrub:0.6,pin:true,anticipatePin:1}});
-    gsap.set('#rig',{rotateX:62,rotateZ:-28});
-    tl.to('#rig',{rotateZ:-8,rotateX:68,duration:6},0)
-      .to('#ly-glass',{z:function(){return u()*0.62;},duration:2},0.4)
-      .to('#ly-dial',{z:function(){return u()*0.38;},duration:2},0.8)
-      .to('#ly-move',{z:function(){return u()*0.14;},duration:2},1.2)
-      .to('#ly-case',{z:function(){return -u()*0.12;},duration:2},1.6)
-      .to('#ly-strap',{z:function(){return -u()*0.34;},duration:2},2)
-      .to('#lb-glass',{opacity:1,duration:.6},1.6).to('#lb-dial',{opacity:1,duration:.6},2.2)
-      .to('#lb-move',{opacity:1,duration:.6},2.8).to('#lb-case',{opacity:1,duration:.6},3.4)
-      .to('#lb-strap',{opacity:1,duration:.6},4)
-      .to('#rig',{rotateZ:20,duration:2},6.2);
+    var u=function(){return stage.offsetWidth||360;};
+    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#tourIn',start:'top top',end:'+=250%',scrub:0.6,pin:true,anticipatePin:1}});
+    gsap.set('#rig',{rotateX:0,rotateY:0});
+    tl.to('#rig',{rotateX:26,rotateY:-13,duration:1.8},0)
+      .to('#lyr-glass',{y:'-13%',z:function(){return u()*0.52;},duration:1.8},0.5)
+      .to('#lyr-dial',{y:'-8.4%',z:function(){return u()*0.32;},duration:1.8},0.9)
+      .to('#lyr-bezel',{y:'-3.4%',z:function(){return u()*0.11;},duration:1.8},1.3)
+      .to('#lyr-case',{y:'1.4%',z:function(){return -u()*0.05;},duration:1.8},1.7)
+      .to('#lyr-strap-top',{y:'-14%',z:function(){return -u()*0.24;},duration:1.8},2.1)
+      .to('#lyr-strap-bot',{y:'14%',z:function(){return -u()*0.24;},duration:1.8},2.1)
+      .to('#lb-glass',{opacity:1,duration:.5},1.5)
+      .to('#lb-dial',{opacity:1,duration:.5},1.9)
+      .to('#lb-bezel',{opacity:1,duration:.5},2.3)
+      .to('#lb-case',{opacity:1,duration:.5},2.7)
+      .to('#lb-strap',{opacity:1,duration:.5},3.1)
+      .to('#rig',{rotateX:18,rotateY:11,duration:1.6},4.4);
     return function(){ gsap.set('#rig',{clearProps:'all'}); };
   });
-  mm.add('(prefers-reduced-motion: reduce)',function(){
-    gsap.set('.lab',{opacity:1,position:'static'});
-  });
+  mm.add('(prefers-reduced-motion: reduce)',function(){ showAll(); });
 })();
 </script>
 </body>
