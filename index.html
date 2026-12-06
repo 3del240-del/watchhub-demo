@@ -828,9 +828,6 @@ renderCart();
       if(out !== null){
         var lead = src.match(/^\s*/)[0], trail = src.match(/\s*$/)[0];
         n.nodeValue = lead + out + trail;
-      } else if(lang === 'en' && src.trim()){
-        var back = map(src, R);
-        if(back !== null) n.nodeValue = back;
       } else { n.nodeValue = src; }
     }
     var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[title]') : [];
