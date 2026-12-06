@@ -775,34 +775,7 @@ renderCart();
   }
 })();
 
-(function(){
-  var stage=document.querySelector('.stage');
-  if(!stage) return;
-  function showAll(){ document.querySelectorAll('.lab').forEach(function(l){l.style.opacity=1;}); }
-  if(!window.gsap||!window.ScrollTrigger){ showAll(); return; }
-  gsap.registerPlugin(ScrollTrigger);
-  var mm=gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)',function(){
-    var u=function(){return stage.offsetWidth||360;};
-    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#tourIn',start:'top top',end:'+=250%',scrub:0.6,pin:true,anticipatePin:1}});
-    gsap.set('#rig',{rotateX:0,rotateY:0});
-    tl.to('#rig',{rotateX:26,rotateY:-13,duration:1.8},0)
-      .to('#lyr-glass',{y:'-13%',z:function(){return u()*0.52;},duration:1.8},0.5)
-      .to('#lyr-dial',{y:'-8.4%',z:function(){return u()*0.32;},duration:1.8},0.9)
-      .to('#lyr-bezel',{y:'-3.4%',z:function(){return u()*0.11;},duration:1.8},1.3)
-      .to('#lyr-case',{y:'1.4%',z:function(){return -u()*0.05;},duration:1.8},1.7)
-      .to('#lyr-strap-top',{y:'-14%',z:function(){return -u()*0.24;},duration:1.8},2.1)
-      .to('#lyr-strap-bot',{y:'14%',z:function(){return -u()*0.24;},duration:1.8},2.1)
-      .to('#lb-glass',{opacity:1,duration:.5},1.5)
-      .to('#lb-dial',{opacity:1,duration:.5},1.9)
-      .to('#lb-bezel',{opacity:1,duration:.5},2.3)
-      .to('#lb-case',{opacity:1,duration:.5},2.7)
-      .to('#lb-strap',{opacity:1,duration:.5},3.1)
-      .to('#rig',{rotateX:18,rotateY:11,duration:1.6},4.4);
-    return function(){ gsap.set('#rig',{clearProps:'all'}); };
-  });
-  mm.add('(prefers-reduced-motion: reduce)',function(){ showAll(); });
-})();
+
 
 
 (function(){
