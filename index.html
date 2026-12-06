@@ -166,6 +166,36 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 .c3d-ring .it{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:2px solid rgba(201,162,39,.55);background:#111;box-shadow:0 14px 34px rgba(0,0,0,.55);backface-visibility:hidden}
 .c3d-ring .it img{width:100%;height:100%;object-fit:cover;display:block}
 @media (prefers-reduced-motion:reduce){.c3d-ring{transform:none!important}}
+
+.tour{position:relative;background:radial-gradient(80% 70% at 50% 40%,#1b2327 0%,#0b0e10 75%);border-block:1px solid var(--line);overflow:hidden}
+.tour-in{height:100vh;height:100svh;display:grid;place-items:center;position:relative}
+.tour h2{position:absolute;top:5.5vh;left:0;right:0;text-align:center;font-family:'El Messiri',serif;font-size:clamp(20px,3.4vw,32px);padding:0 16px}
+.tour h2 small{display:block;font-family:Tajawal,sans-serif;font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:400}
+.stage{position:relative;width:min(78vw,52vh,440px);aspect-ratio:1/1;perspective:1200px;margin-top:6vh}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-28deg)}
+.ly{position:absolute;inset:0;transform-style:preserve-3d}
+.ly>*{position:absolute}
+.strap{left:36%;width:28%;background:linear-gradient(90deg,#2a1d16,#4a3428 50%,#2a1d16);border-radius:10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.05)}
+.strap.t{top:-32%;height:46%}.strap.b{bottom:-32%;height:46%}
+.strap i{position:absolute;left:46%;top:8%;bottom:8%;width:0;border-left:2px dashed rgba(201,162,39,.5)}
+.case{inset:6%;border-radius:50%;background:conic-gradient(from 30deg,#8a6d17,#e4c766,#8a6d17,#d8b24a,#8a6d17);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+.case:after{content:'';position:absolute;inset:9%;border-radius:50%;background:#0f1214}
+.crown{right:-5%;top:44%;width:11%;height:12%;border-radius:4px;background:linear-gradient(180deg,#e4c766,#8a6d17)}
+.move{inset:17%;border-radius:50%;background:radial-gradient(circle,#2b3236 0 12%,transparent 13%),repeating-conic-gradient(#3a4348 0 7deg,#1b2124 7deg 15deg);border:3px solid #596268}
+.move:after{content:'';position:absolute;inset:30%;border-radius:50%;border:3px solid #c9a227;box-shadow:0 0 0 8px #1b2124,0 0 0 11px #596268}
+.dial{inset:15%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#232a2f,#0c0f11 80%);box-shadow:inset 0 0 0 3px #c9a227}
+.dial:before{content:'';position:absolute;inset:7%;border-radius:50%;background:repeating-conic-gradient(from -2deg,#e4c766 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 80%,#000 81%);mask:radial-gradient(circle,transparent 80%,#000 81%)}
+.dial b{position:absolute;left:50%;top:50%;width:3px;background:#f2efea;border-radius:3px;transform-origin:50% 100%}
+.dial b.h{height:24%;transform:translate(-50%,-100%) rotate(-60deg)}.dial b.m{height:34%;transform:translate(-50%,-100%) rotate(70deg);background:#e4c766}
+.glass{inset:12%;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.04) 45%,rgba(255,255,255,.12));border:2px solid rgba(255,255,255,.28)}
+.lab{position:absolute;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink);opacity:0;white-space:nowrap;pointer-events:none}
+.lab:before{content:'';width:34px;border-top:1.5px solid var(--gold)}
+.lab b{font-family:'El Messiri',serif;color:var(--gold-s);font-size:15px}
+.lab span{color:var(--muted);font-size:11.5px;display:block}
+.lab.r{left:calc(50% + min(36vw,230px))}.lab.l{right:calc(50% + min(36vw,230px));flex-direction:row-reverse}.lab.l:before{}
+.tour .hint{position:absolute;bottom:4vh;left:0;right:0;text-align:center;font-size:11.5px;color:var(--muted)}
+@media (max-width:640px){.lab{font-size:11px}.lab:before{width:14px}.lab b{font-size:13px}.lab span{display:none}.lab.r{left:calc(50% + 31vw)}.lab.l{right:calc(50% + 31vw)}}
+@media (prefers-reduced-motion:reduce){.tour-in{height:auto;padding:90px 0 70px}}
 </style>
 </head>
 <body>
@@ -201,6 +231,26 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
       </div>
       <div class="hero-art"><div id="hero3d" aria-hidden="true"><i class="h1"></i><i class="h2"></i><i class="h3"></i><span class="ring"></span></div><div class="c3d" id="c3d" aria-label="ساعات ووتش هَب"><div class="c3d-ring" id="c3dRing"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="tour" id="tour" aria-label="مكونات الساعة">
+    <div class="tour-in" id="tourIn">
+      <h2>جوّه الساعة<small>رسم توضيحي للمكونات، مش صورة ساعة بعينها. اسحب لتحت</small></h2>
+      <div class="stage"><div class="rig" id="rig">
+        <div class="ly" id="ly-strap"><div class="strap t"><i></i></div><div class="strap b"><i></i></div></div>
+        <div class="ly" id="ly-case"><div class="case"></div><div class="crown"></div></div>
+        <div class="ly" id="ly-move"><div class="move"></div></div>
+        <div class="ly" id="ly-dial"><div class="dial"><b class="h"></b><b class="m"></b></div></div>
+        <div class="ly" id="ly-glass"><div class="glass"></div></div>
+      </div>
+      <div class="lab r" id="lb-glass" style="top:6%"><div><b>الزجاج</b><span>بيحمي الميناء</span></div></div>
+      <div class="lab l" id="lb-dial" style="top:26%"><div><b>الميناء</b><span>الأرقام والعقارب</span></div></div>
+      <div class="lab r" id="lb-move" style="top:46%"><div><b>الحركة</b><span>قلب الساعة</span></div></div>
+      <div class="lab l" id="lb-case" style="top:64%"><div><b>العلبة والتاج</b><span>الإطار وضبط الوقت</span></div></div>
+      <div class="lab r" id="lb-strap" style="top:84%"><div><b>السوار</b><span>جلد أو ستيل</span></div></div>
+      </div>
+      <div class="hint">بينفصل قطعة قطعة وإنت بتسحب</div>
     </div>
   </section>
 
@@ -243,6 +293,8 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 36px;text
 </div>
 
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 var P = [
   {id:'presage-blue', en:'BLUE PRESAGE', name:'برساج أزرق', cat:'برساج', price:3900, tag:'الأكثر طلبًا',
@@ -585,6 +637,31 @@ renderCart();
   }
   requestAnimationFrame(frame);
   if(still){ window.addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true}); }
+})();
+
+(function(){
+  if(!window.gsap||!window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var mm=gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)',function(){
+    var u=function(){return document.querySelector('.stage').offsetWidth;};
+    var tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#tourIn',start:'top top',end:'+=260%',scrub:0.6,pin:true,anticipatePin:1}});
+    gsap.set('#rig',{rotateX:62,rotateZ:-28});
+    tl.to('#rig',{rotateZ:-8,rotateX:68,duration:6},0)
+      .to('#ly-glass',{z:function(){return u()*0.62;},duration:2},0.4)
+      .to('#ly-dial',{z:function(){return u()*0.38;},duration:2},0.8)
+      .to('#ly-move',{z:function(){return u()*0.14;},duration:2},1.2)
+      .to('#ly-case',{z:function(){return -u()*0.12;},duration:2},1.6)
+      .to('#ly-strap',{z:function(){return -u()*0.34;},duration:2},2)
+      .to('#lb-glass',{opacity:1,duration:.6},1.6).to('#lb-dial',{opacity:1,duration:.6},2.2)
+      .to('#lb-move',{opacity:1,duration:.6},2.8).to('#lb-case',{opacity:1,duration:.6},3.4)
+      .to('#lb-strap',{opacity:1,duration:.6},4)
+      .to('#rig',{rotateZ:20,duration:2},6.2);
+    return function(){ gsap.set('#rig',{clearProps:'all'}); };
+  });
+  mm.add('(prefers-reduced-motion: reduce)',function(){
+    gsap.set('.lab',{opacity:1,position:'static'});
+  });
 })();
 </script>
 </body>
