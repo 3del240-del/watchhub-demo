@@ -851,13 +851,13 @@ renderCart();
     {f:'l-strap2.webp',    w:507, h:394,     dx:3.5, dy:489, u:0, z:1},
     {f:'l-case.webp',      w:728, h:803,     dx:31,  dy:0,   u:0, z:2, lab:{ar:'العلبة والتاج', en:'CASE & CROWN', side:'r'}},
     {f:'l-mainplate.webp', w:1160*MV, h:1160*MV, dx:0, dy:0, u:1, z:3, lab:{ar:'بليت الحركة', en:'MAINPLATE', side:'l'}},
-    {f:'l-train.webp',     w:947, h:945, dx:0, dy:0, u:2, z:4, lab:{ar:'بريدج التروس', en:'GEAR TRAIN', side:'r'}},
+    {f:'l-train.webp',     w:947*MV, h:945*MV, dx:0, dy:0, u:2, z:4, lab:{ar:'بريدج التروس', en:'GEAR TRAIN', side:'r'}},
     {f:'l-rotor.webp',     w:1160*MV, h:1160*MV, dx:0, dy:0, u:3, z:5, lab:{ar:'الروتور', en:'ROTOR', side:'l'}},
     {f:'l-dial2.webp',     w:507, h:507,     dx:-2, dy:0,   u:4, z:6, lab:{ar:'الميناء والعقارب', en:'DIAL & HANDS', side:'r'}},
     {f:'l-bezel.webp',     w:667, h:671,     dx:0,  dy:0,   u:5, z:7, lab:{ar:'الإطار', en:'BEZEL', side:'l'}},
     {f:'l-crystal.webp',   w:503, h:504,     dx:-2, dy:-1,  u:6, z:8, lab:{ar:'الكريستال', en:'CRYSTAL', side:'r'}}
   ];
-  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80;
+  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0;
 
   L.forEach(function(o){
     var d=document.createElement('div'); d.className='xl-l'; d.style.zIndex=o.z;
@@ -895,6 +895,7 @@ renderCart();
     colC=(top+bot)/2;
     bandTop=mobile?74:64; bandBot=mobile?88:80;
     bandC=bandTop+(vh-bandTop-bandBot)/2;
+    var pr=rig.parentElement.getBoundingClientRect(); rigCY=pr.top+pr.height/2;
     fitF=Math.min(1, (vh-bandTop-bandBot)/(bot-top));
     paint();
   }
@@ -902,7 +903,7 @@ renderCart();
   function paint(){
     var p=forced===null?P:forced;
     var fit=1+(fitF-1)*p;
-    var T=p*(bandC-window.innerHeight/2-colC*fitF)-(1-p)*(mobile?10:18);
+    var T=p*(bandC-rigCY-colC*fitF)-(1-p)*(mobile?10:18);
     rig.style.transform='translateY('+T.toFixed(2)+'px) scale('+fit.toFixed(4)+')';
     L.forEach(function(o){
       var x=o.dx*s, y=o.dy*s+offs[o.u]*p;
