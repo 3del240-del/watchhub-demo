@@ -916,7 +916,7 @@ renderCart();
     var rr=rig.getBoundingClientRect(); rigCY=rr.top+rr.height/2-curT;
     var screenTop=(bandC0+(bandC-bandC0)*p)-tH*fit/2;
     if(!mobile&&p>PAN0){ var q=(p-PAN0)/(1-PAN0); screenTop=bandTop+q*(panEnd-bandTop); }
-    else if(!mobile){ screenTop=Math.min(bandTop, screenTop); }
+    else if(!mobile){ screenTop=Math.max(bandTop, screenTop); }
     var T=screenTop-rigCY-tTop*fit;
     curT=T;
     rig.style.transform='translateY('+T.toFixed(2)+'px) scale('+fit.toFixed(4)+')';
@@ -940,7 +940,7 @@ renderCart();
         o.labEl.style.transform='translate(-100%,-50%)';
       }
     });
-    var h2=sec.querySelector('h2'); if(h2) h2.style.opacity=Math.max(0,Math.min(1,1.15-p*1.6));
+    var h2=sec.querySelector('h2'); if(h2) h2.style.opacity=Math.max(0,Math.min(1,1.15-p*2.6));
     var hint=sec.querySelector('.hint'); if(hint) hint.style.opacity=Math.max(0,Math.min(1,1.2-p*2.2));
     var h2b=sec.querySelector('.hint2'); if(h2b) h2b.style.opacity=(p<0.02||p>0.93)?1:0;
   }
