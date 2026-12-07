@@ -891,7 +891,7 @@ renderCart();
       offs[u]=offs[u-1]-(prev.hp/2+gap+cur.hp/2);
     }
     var top=Infinity, bot=-Infinity;
-    L.forEach(function(o){ var c=offs[o.u]; if(c-o.hp/2<top) top=c-o.hp/2; if(c+o.hp/2>bot) bot=c+o.hp/2; });
+    L.forEach(function(o){ var c=offs[o.u]+o.dy*s; if(c-o.hp/2<top) top=c-o.hp/2; if(c+o.hp/2>bot) bot=c+o.hp/2; });
     colC=(top+bot)/2;
     fitF=Math.min(1, (vh*(mobile?0.76:0.84))/(bot-top));
     paint();
