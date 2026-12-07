@@ -857,7 +857,7 @@ renderCart();
     {f:'l-bezel.webp',     w:667, h:671,     dx:0,  dy:0,   u:5, z:7, lab:{ar:'الإطار', en:'BEZEL', side:'l'}},
     {f:'l-crystal.webp',   w:503, h:504,     dx:-2, dy:-1,  u:6, z:8, lab:{ar:'الكريستال', en:'CRYSTAL', side:'r'}}
   ];
-  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0, curT=0;
+  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0, curT=0, colC0=0, fit0=1;
 
   L.forEach(function(o){
     var d=document.createElement('div'); d.className='xl-l'; d.style.zIndex=o.z;
@@ -890,20 +890,23 @@ renderCart();
       var cur=byU(u), prev=byU(u-1);
       offs[u]=offs[u-1]-(prev.hp/2+gap+cur.hp/2);
     }
-    var top=Infinity, bot=-Infinity;
-    L.forEach(function(o){ var c=offs[o.u]+o.dy*s; if(c-o.hp/2<top) top=c-o.hp/2; if(c+o.hp/2>bot) bot=c+o.hp/2; });
-    colC=(top+bot)/2;
+    function span(sep){ var t=Infinity,b=-Infinity; L.forEach(function(o){ var c=(sep?offs[o.u]:0)+o.dy*s; if(c-o.hp/2<t)t=c-o.hp/2; if(c+o.hp/2>b)b=c+o.hp/2; }); return [t,b]; }
+    var sa=span(true), sb=span(false);
+    colC=(sa[0]+sa[1])/2; colC0=(sb[0]+sb[1])/2;
     bandTop=mobile?74:64; bandBot=mobile?88:80;
     bandC=bandTop+(vh-bandTop-bandBot)/2;
-    fitF=Math.min(1, (vh-bandTop-bandBot)/(bot-top));
+    var band=vh-bandTop-bandBot;
+    fitF=Math.min(1, band/(sa[1]-sa[0]));
+    fit0=Math.min(1, band/(sb[1]-sb[0]));
     paint();
   }
 
   function paint(){
     var p=forced===null?P:forced;
-    var fit=1+(fitF-1)*p;
+    var fit=fit0+(fitF-fit0)*p;
+    var anchor=colC0+(colC-colC0)*p;
     var rr=rig.getBoundingClientRect(); rigCY=rr.top+rr.height/2-curT;
-    var T=p*(bandC-rigCY-colC*fitF)-(1-p)*(mobile?10:18);
+    var T=bandC-rigCY-anchor*fit;
     curT=T;
     rig.style.transform='translateY('+T.toFixed(2)+'px) scale('+fit.toFixed(4)+')';
     L.forEach(function(o){
