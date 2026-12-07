@@ -857,7 +857,7 @@ renderCart();
     {f:'l-bezel.webp',     w:667, h:671,     dx:0,  dy:0,   u:5, z:7, lab:{ar:'الإطار', en:'BEZEL', side:'l'}},
     {f:'l-crystal.webp',   w:503, h:504,     dx:-2, dy:-1,  u:6, z:8, lab:{ar:'الكريستال', en:'CRYSTAL', side:'r'}}
   ];
-  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0, curT=0, colC0=0, fit0=1;
+  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0, curT=0, colC0=0, fit0=1, bandC0=0;
 
   L.forEach(function(o){
     var d=document.createElement('div'); d.className='xl-l'; d.style.zIndex=o.z;
@@ -897,7 +897,9 @@ renderCart();
     bandC=bandTop+(vh-bandTop-bandBot)/2;
     var band=vh-bandTop-bandBot;
     fitF=Math.min(1, band/(sa[1]-sa[0]));
-    fit0=Math.min(1, band/(sb[1]-sb[0]));
+    var bt0=mobile?150:200, bb0=bandBot;
+    bandC0=bt0+(vh-bt0-bb0)/2;
+    fit0=Math.min(1, (vh-bt0-bb0)/(sb[1]-sb[0]));
     paint();
   }
 
@@ -906,7 +908,7 @@ renderCart();
     var fit=fit0+(fitF-fit0)*p;
     var anchor=colC0+(colC-colC0)*p;
     var rr=rig.getBoundingClientRect(); rigCY=rr.top+rr.height/2-curT;
-    var T=bandC-rigCY-anchor*fit;
+    var T=bandC0+(bandC-bandC0)*p-rigCY-anchor*fit;
     curT=T;
     rig.style.transform='translateY('+T.toFixed(2)+'px) scale('+fit.toFixed(4)+')';
     L.forEach(function(o){
