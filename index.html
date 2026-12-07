@@ -846,7 +846,7 @@ renderCart();
   var rig=document.getElementById('xlRig'), labs=document.getElementById('xlLabs');
   if(!rig||!labs) return;
 
-  var AX=610, AY=568, MV=480/1160, VER='?v=3';
+  var AX=610, AY=568, MV=480/1160, VER='?v=5';
   var L=[
     {f:'l-strap2.webp',    w:507, h:394,     dx:3.5, dy:489, u:0, z:1},
     {f:'l-case.webp',      w:728, h:803,     dx:31,  dy:0,   u:0, z:2, lab:{ar:'العلبة والتاج', en:'CASE & CROWN', side:'r'}},
@@ -857,7 +857,7 @@ renderCart();
     {f:'l-bezel.webp',     w:667, h:671,     dx:0,  dy:0,   u:5, z:7, lab:{ar:'الإطار', en:'BEZEL', side:'l'}},
     {f:'l-crystal.webp',   w:503, h:504,     dx:-2, dy:-1,  u:6, z:8, lab:{ar:'الكريستال', en:'CRYSTAL', side:'r'}}
   ];
-  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0, curT=0, colC0=0, fit0=1, bandC0=0;
+  var P=0, s=1, offs={}, colC=0, fitF=1, mobile=false, forced=null, bandC=0, bandTop=64, bandBot=80, rigCY=0, curT=0, colC0=0, fit0=1, bandC0=0, topS=0, botS=0, top0=0, bot0=0, fitS=1, panEnd=0, PAN0=0.55;
 
   L.forEach(function(o){
     var d=document.createElement('div'); d.className='xl-l'; d.style.zIndex=o.z;
@@ -892,6 +892,7 @@ renderCart();
     }
     function span(sep){ var t=Infinity,b=-Infinity; L.forEach(function(o){ var c=(sep?offs[o.u]:0)+o.dy*s; if(c-o.hp/2<t)t=c-o.hp/2; if(c+o.hp/2>b)b=c+o.hp/2; }); return [t,b]; }
     var sa=span(true), sb=span(false);
+    topS=sa[0]; botS=sa[1]; top0=sb[0]; bot0=sb[1];
     colC=(sa[0]+sa[1])/2; colC0=(sb[0]+sb[1])/2;
     bandTop=mobile?74:64; bandBot=mobile?88:80;
     bandC=bandTop+(vh-bandTop-bandBot)/2;
@@ -900,27 +901,35 @@ renderCart();
     var bt0=mobile?150:200, bb0=bandBot;
     bandC0=bt0+(vh-bt0-bb0)/2;
     fit0=Math.min(1, (vh-bt0-bb0)/(sb[1]-sb[0]));
+    var caseBox=728*s;
+    var target=Math.min(210, Math.max(130, vw*0.10));
+    fitS=mobile?fitF:Math.min(1, target/caseBox);
+    panEnd=Math.min(bandTop, (vh-116)-(botS-topS)*fitS);
     paint();
   }
 
   function paint(){
     var p=forced===null?P:forced;
-    var fit=fit0+(fitF-fit0)*p;
-    var anchor=colC0+(colC-colC0)*p;
+    var sp=mobile?p:Math.min(1,p/PAN0);
+    var fit=fit0+(fitS-fit0)*sp;
+    var tTop=top0+(topS-top0)*sp, tBot=bot0+(botS-bot0)*sp, tH=tBot-tTop;
     var rr=rig.getBoundingClientRect(); rigCY=rr.top+rr.height/2-curT;
-    var T=bandC0+(bandC-bandC0)*p-rigCY-anchor*fit;
+    var screenTop=(bandC0+(bandC-bandC0)*p)-tH*fit/2;
+    if(!mobile&&p>PAN0){ var q=(p-PAN0)/(1-PAN0); screenTop=bandTop+q*(panEnd-bandTop); }
+    else if(!mobile){ screenTop=Math.min(bandTop, screenTop); }
+    var T=screenTop-rigCY-tTop*fit;
     curT=T;
     rig.style.transform='translateY('+T.toFixed(2)+'px) scale('+fit.toFixed(4)+')';
     L.forEach(function(o){
-      var x=o.dx*s, y=o.dy*s+offs[o.u]*p;
+      var x=o.dx*s, y=o.dy*s+offs[o.u]*sp;
       o.el.style.transform='translate(-50%,-50%) translate('+x.toFixed(2)+'px,'+y.toFixed(2)+'px)';
     });
-    var show=Math.max(0,Math.min(1,(p-0.70)/0.22));
+    var show=Math.max(0,Math.min(1,(sp-0.72)/0.24));
     var cx=window.innerWidth/2, cy=window.innerHeight/2;
     L.forEach(function(o){
       if(!o.labEl) return;
-      var y=o.dy*s+offs[o.u]*p;
-      var sy=cy+y*fit+T, half=o.wp/2*fit, len=mobile?16:26;
+      var y=o.dy*s+offs[o.u]*sp;
+      var sy=rigCY+y*fit+T, half=o.wp/2*fit, len=mobile?16:26;
       o.labEl.style.opacity=show;
       o.labEl.style.top=sy.toFixed(1)+'px';
       if(o.lab.side==='r'){
@@ -933,6 +942,7 @@ renderCart();
     });
     var h2=sec.querySelector('h2'); if(h2) h2.style.opacity=Math.max(0,Math.min(1,1.15-p*1.6));
     var hint=sec.querySelector('.hint'); if(hint) hint.style.opacity=Math.max(0,Math.min(1,1.2-p*2.2));
+    var h2b=sec.querySelector('.hint2'); if(h2b) h2b.style.opacity=(p<0.02||p>0.93)?1:0;
   }
 
   function progress(){
