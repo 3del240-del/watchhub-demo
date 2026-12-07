@@ -926,17 +926,18 @@ renderCart();
     });
     var show=Math.max(0,Math.min(1,(sp-0.72)/0.24));
     var cx=window.innerWidth/2, cy=window.innerHeight/2;
+    var lrect=labs.getBoundingClientRect();
     L.forEach(function(o){
       if(!o.labEl) return;
       var y=o.dy*s+offs[o.u]*sp;
       var sy=rigCY+y*fit+T, half=o.wp/2*fit, len=mobile?16:26;
       o.labEl.style.opacity=show;
-      o.labEl.style.top=sy.toFixed(1)+'px';
+      o.labEl.style.top=(sy-lrect.top).toFixed(1)+'px';
       if(o.lab.side==='r'){
-        o.labEl.style.left=(cx+half+len+8).toFixed(1)+'px';
+        o.labEl.style.left=(cx+half+len+8-lrect.left).toFixed(1)+'px';
         o.labEl.style.transform='translateY(-50%)';
       }else{
-        o.labEl.style.left=(cx-half-len-8).toFixed(1)+'px';
+        o.labEl.style.left=(cx-half-len-8-lrect.left).toFixed(1)+'px';
         o.labEl.style.transform='translate(-100%,-50%)';
       }
     });
