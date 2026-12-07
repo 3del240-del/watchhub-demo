@@ -879,7 +879,7 @@ renderCart();
   function layout(){
     var vw=window.innerWidth, vh=window.innerHeight;
     mobile = vw<=860;
-    var caseW = mobile ? Math.min(vw*0.74, 330) : Math.min(vw*0.30, 470);
+    var caseW = mobile ? Math.min(vw*0.72, 320) : Math.min(vw*0.28, 460);
     s = caseW/667;
     L.forEach(function(o){ o.wp=o.w*s; o.hp=o.h*s; o.el.style.width=o.wp+'px'; });
     var above=L.filter(function(o){ return o.u>0; });
@@ -893,14 +893,14 @@ renderCart();
     var top=Infinity, bot=-Infinity;
     L.forEach(function(o){ var c=offs[o.u]; if(c-o.hp/2<top) top=c-o.hp/2; if(c+o.hp/2>bot) bot=c+o.hp/2; });
     colC=(top+bot)/2;
-    fitF=Math.min(1, (vh*(mobile?0.74:0.80))/(bot-top));
+    fitF=Math.min(1, (vh*(mobile?0.76:0.84))/(bot-top));
     paint();
   }
 
   function paint(){
     var p=forced===null?P:forced;
     var fit=1+(fitF-1)*p;
-    var T=-colC*fit*p;
+    var T=-colC*fit*p-(mobile?12:22);
     rig.style.transform='translateY('+T.toFixed(2)+'px) scale('+fit.toFixed(4)+')';
     L.forEach(function(o){
       var x=o.dx*s, y=o.dy*s+offs[o.u]*p;
